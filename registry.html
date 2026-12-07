@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#fff4f7" />
+<title>Wedding Registry — Gehena &amp; Adarsh</title>
+<meta name="description" content="Celebrate Gehena &amp; Adarsh with a thoughtful wedding gift or shagun." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+<style>
+/* =========================================================
+   THEME, PALETTE & RESET
+   ========================================================= */
+:root{
+  --bg-top:#ffffff;
+  --bg-mid:#fff3f7;
+  --bg-soft:#fde7ef;
+  --bg-card:rgba(255,255,255,.88);
+
+  --pink-tint:#fce4ec;
+  --pink-blush:#f8d2df;
+  --rose:#d46a8c;
+  --rose-deep:#b4476c;
+
+  --gold:#c59b43;
+  --gold-deep:#9e7422;
+  --gold-light:#e8cf8e;
+  --gold-line:rgba(197,155,67,.48);
+  --gold-line-soft:rgba(197,155,67,.24);
+
+  --ink:#3d2930;
+  --ink-soft:#73565f;
+  --white:#ffffff;
+
+  --font-script:"Great Vibes", cursive;
+  --font-caps:"Cinzel", Georgia, serif;
+  --font-body:"Cormorant Garamond", Georgia, serif;
+
+  --page-max:460px;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+html{
+  scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
+  background:#fcf1f5;
+}
+
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  min-height:100dvh;
+  background:
+    radial-gradient(ellipse 90% 45% at 15% 8%, rgba(252,216,229,.55), transparent 65%),
+    radial-gradient(ellipse 85% 40% at 88% 22%, rgba(247,225,180,.28), transparent 65%),
+    radial-gradient(ellipse 95% 50% at 50% 92%, rgba(250,214,227,.52), transparent 70%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 36%, var(--bg-soft) 72%, #fff8fa 100%);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+button,input{
+  font:inherit;
+  color:inherit;
+}
+button{
+  background:none;
+  border:0;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* =========================================================
+   MOBILE FRAME WITH GOLD FILIGREE LINES
+   ========================================================= */
+.page-shell{
+  position:relative;
+  max-width:var(--page-max);
+  min-height:100dvh;
+  margin:0 auto;
+  padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 34px);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,255,255,.92) 0%, rgba(255,244,248,.65) 55%, rgba(253,234,241,.5) 100%);
+  box-shadow:0 0 60px rgba(176,92,122,.11);
+}
+
+/* Subtle gold lattice background texture */
+.page-shell::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  max-width:var(--page-max);
+  margin:0 auto;
+  pointer-events:none;
+  z-index:0;
+  opacity:.32;
+  background-image:
+    linear-gradient(135deg, transparent 48.5%, rgba(197,155,67,.16) 49.5%, rgba(197,155,67,.16) 50.5%, transparent 51.5%),
+    linear-gradient(45deg, transparent 48.5%, rgba(197,155,67,.12) 49.5%, rgba(197,155,67,.12) 50.5%, transparent 51.5%);
+  background-size:48px 48px;
+}
+
+/* Double gold border frame */
+.gold-frame{
+  position:relative;
+  z-index:1;
+  border:1.5px solid var(--gold-line);
+  border-radius:26px;
+  padding:16px 12px 26px;
+  background:linear-gradient(180deg, rgba(255,255,255,.82) 0%, rgba(255,246,249,.72) 50%, rgba(255,250,252,.86) 100%);
+  box-shadow:
+    inset 0 0 0 4px rgba(255,255,255,.6),
+    inset 0 0 0 5px var(--gold-line-soft),
+    0 14px 36px rgba(178,86,118,.08);
+}
+
+/* Gold corner diamonds */
+.corner-ornament{
+  position:absolute;
+  width:22px;
+  height:22px;
+  pointer-events:none;
+  color:var(--gold);
+}
+.corner-ornament.tl{top:8px;left:8px}
+.corner-ornament.tr{top:8px;right:8px;transform:scaleX(-1)}
+.corner-ornament.bl{bottom:8px;left:8px;transform:scaleY(-1)}
+.corner-ornament.br{bottom:8px;right:8px;transform:scale(-1)}
+
+/* =========================================================
+   TOP BAR & HEADER
+   ========================================================= */
+.top-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:2px 6px 10px;
+}
+.back-link{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-family:var(--font-caps);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--gold-deep);
+  text-decoration:none;
+  padding:6px 10px;
+  border-radius:999px;
+  border:1px solid var(--gold-line-soft);
+  background:rgba(255,255,255,.78);
+  transition:border-color .2s, background .2s;
+}
+.back-link:hover,.back-link:focus-visible{
+  border-color:var(--gold);
+  background:#fff;
+  outline:none;
+}
+
+.sound-btn{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--gold-deep);
+  border:1px solid var(--gold-line-soft);
+  background:rgba(255,255,255,.8);
+  transition:border-color .2s, transform .15s;
+}
+.sound-btn:active{transform:scale(.92)}
+.sound-btn[aria-pressed="true"]{color:var(--ink-soft);opacity:.65}
+
+.hero-header{
+  text-align:center;
+  padding:4px 8px 16px;
+}
+.kicker{
+  font-family:var(--font-caps);
+  font-size:10px;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  color:var(--gold-deep);
+}
+.hero-title{
+  font-family:var(--font-script);
+  font-weight:400;
+  font-size:clamp(42px, 12vw, 54px);
+  line-height:1.06;
+  color:var(--rose-deep);
+  margin:2px 0 4px;
+  text-shadow:0 2px 12px rgba(212,106,140,.14);
+}
+.couple-names{
+  font-family:var(--font-caps);
+  font-weight:600;
+  font-size:14px;
+  letter-spacing:.22em;
+  color:var(--ink);
+}
+.couple-names span{
+  color:var(--gold);
+  margin:0 4px;
+}
+.hero-note{
+  font-size:15.5px;
+  line-height:1.45;
+  color:var(--ink-soft);
+  max-width:340px;
+  margin:8px auto 0;
+  font-style:italic;
+}
+
+/* Ornate horizontal gold divider */
+.gold-divider{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:14px 4px;
+  color:var(--gold);
+}
+.gold-divider::before,.gold-divider::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold) 55%, var(--gold-light));
+}
+.gold-divider::after{
+  background:linear-gradient(270deg, transparent, var(--gold) 55%, var(--gold-light));
+}
+.gold-divider svg{
+  width:20px;
+  height:20px;
+  flex-shrink:0;
+}
+
+/* =========================================================
+   TWO-COLUMN SPLIT REGISTRY (GEHENA | ADARSH)
+   ========================================================= */
+.split-section{
+  position:relative;
+  margin-top:6px;
+}
+
+.split-headers{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-bottom:12px;
+  position:relative;
+}
+.col-head{
+  text-align:center;
+  padding:9px 6px 8px;
+  border-radius:14px;
+  border:1px solid var(--gold-line);
+  position:relative;
+  overflow:hidden;
+}
+.col-head.bride{
+  background:linear-gradient(180deg, rgba(253,231,239,.92), rgba(255,248,250,.95));
+}
+.col-head.groom{
+  background:linear-gradient(180deg, rgba(255,248,236,.9), rgba(255,250,252,.95));
+}
+.col-head small{
+  display:block;
+  font-family:var(--font-caps);
+  font-size:8.5px;
+  letter-spacing:.26em;
+  color:var(--gold-deep);
+  text-transform:uppercase;
+}
+.col-head h2{
+  font-family:var(--font-caps);
+  font-weight:600;
+  font-size:13.5px;
+  letter-spacing:.12em;
+  color:var(--ink);
+  margin-top:2px;
+}
+.col-head.bride h2{color:var(--rose-deep)}
+.col-head.groom h2{color:#6b4d22}
+
+/* Center gold heart/diamond emblem between column headers */
+.split-badge{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:#fff;
+  border:1.2px solid var(--gold);
+  display:grid;
+  place-items:center;
+  font-family:var(--font-script);
+  font-size:15px;
+  color:var(--gold-deep);
+  box-shadow:0 2px 8px rgba(197,155,67,.25);
+  z-index:2;
+  pointer-events:none;
+}
+
+/* Two columns with center vertical gold hairline */
+.split-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  position:relative;
+}
+.split-grid::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:2px;
+  bottom:2px;
+  width:1px;
+  transform:translateX(-50%);
+  background:linear-gradient(180deg, transparent, var(--gold) 12%, var(--gold-light) 50%, var(--gold) 88%, transparent);
+  pointer-events:none;
+}
+
+.gift-col{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+/* Gift Card */
+.gift-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  width:100%;
+  padding:13px 9px 11px;
+  border-radius:18px;
+  background:var(--bg-card);
+  border:1px solid var(--gold-line);
+  box-shadow:
+    0 6px 18px rgba(180,82,115,.07),
+    inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .2s var(--ease-out), box-shadow .2s var(--ease-out), border-color .2s;
+  overflow:hidden;
+}
+.gift-card::after{
+  content:"";
+  position:absolute;
+  inset:4px;
+  border-radius:14px;
+  border:1px solid rgba(197,155,67,.16);
+  pointer-events:none;
+}
+.gift-card:hover,.gift-card:focus-visible{
+  transform:translateY(-2px);
+  border-color:var(--gold);
+  box-shadow:0 10px 24px rgba(197,155,67,.18), 0 4px 12px rgba(200,90,128,.1);
+  outline:none;
+}
+.gift-card:active{
+  transform:scale(.97);
+}
+.gift-card.bride-card{
+  background:linear-gradient(180deg, #ffffff 0%, #fff5f8 100%);
+}
+.gift-card.groom-card{
+  background:linear-gradient(180deg, #ffffff 0%, #fff9f2 100%);
+}
+
+.gift-icon{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  margin-bottom:7px;
+  border:1px solid var(--gold-line);
+  background:radial-gradient(circle at 30% 25%, #ffffff 0%, var(--pink-tint) 100%);
+  color:var(--rose-deep);
+  flex-shrink:0;
+}
+.groom-card .gift-icon{
+  background:radial-gradient(circle at 30% 25%, #ffffff 0%, #fdf2df 100%);
+  color:var(--gold-deep);
+}
+.gift-icon svg{
+  width:21px;
+  height:21px;
+  stroke:currentColor;
+  stroke-width:1.6;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.gift-title{
+  font-family:var(--font-caps);
+  font-weight:600;
+  font-size:11.5px;
+  line-height:1.28;
+  letter-spacing:.06em;
+  color:var(--ink);
+}
+.gift-desc{
+  font-size:13px;
+  line-height:1.25;
+  color:var(--ink-soft);
+  margin-top:4px;
+  min-height:2.5em;
+}
+.gift-cta{
+  margin-top:8px;
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  font-family:var(--font-caps);
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--gold-deep);
+  padding:4px 10px;
+  border-radius:999px;
+  border:1px solid rgba(197,155,67,.38);
+  background:rgba(255,252,245,.9);
+}
+
+/* =========================================================
+   COMBINED GIFTS SECTION (BOTTOM)
+   ========================================================= */
+.combined-section{
+  margin-top:6px;
+}
+.combined-header{
+  text-align:center;
+  margin-bottom:12px;
+}
+.combined-header small{
+  display:block;
+  font-family:var(--font-caps);
+  font-size:9.5px;
+  letter-spacing:.3em;
+  color:var(--gold-deep);
+  text-transform:uppercase;
+}
+.combined-header h2{
+  font-family:var(--font-script);
+  font-weight:400;
+  font-size:34px;
+  line-height:1.1;
+  color:var(--rose-deep);
+  margin-top:2px;
+}
+
+/* Featured Honeymoon Card */
+.gift-card.featured-card{
+  flex-direction:row;
+  text-align:left;
+  align-items:center;
+  gap:13px;
+  padding:15px 14px;
+  margin-bottom:10px;
+  background:
+    radial-gradient(circle at 92% 18%, rgba(232,207,142,.28), transparent 52%),
+    linear-gradient(135deg, #ffffff 0%, #fff0f5 58%, #fff8eb 100%);
+  border:1.5px solid var(--gold);
+  box-shadow:0 10px 26px rgba(197,155,67,.16), 0 4px 14px rgba(196,88,125,.1);
+}
+.featured-card .gift-icon{
+  width:52px;
+  height:52px;
+  margin-bottom:0;
+  background:radial-gradient(circle at 30% 25%, #fffef9 0%, #f9e0e8 65%, #f5dfb0 100%);
+  color:var(--rose-deep);
+  border-color:var(--gold);
+}
+.featured-card .gift-icon svg{width:25px;height:25px}
+.featured-body{flex:1;min-width:0}
+.featured-tag{
+  display:inline-block;
+  font-family:var(--font-caps);
+  font-size:8.5px;
+  font-weight:600;
+  letter-spacing:.2em;
+  color:#fff;
+  background:linear-gradient(135deg, var(--gold), var(--rose));
+  padding:2px 8px;
+  border-radius:999px;
+  margin-bottom:4px;
+}
+.featured-card .gift-title{font-size:13.5px}
+.featured-card .gift-desc{min-height:auto;margin-top:3px;font-size:14px}
+.featured-card .gift-cta{margin-top:7px}
+
+.combined-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.gift-card.together-card{
+  background:linear-gradient(180deg, #ffffff 0%, #fff3f7 65%, #fff9ef 100%);
+}
+.together-card .gift-icon{
+  background:radial-gradient(circle at 30% 25%, #ffffff 0%, #fce4ec 62%, #f8e6bd 100%);
+  color:var(--rose-deep);
+}
+
+/* Footer blessing */
+.registry-footer{
+  text-align:center;
+  margin-top:20px;
+  padding-top:12px;
+  border-top:1px solid var(--gold-line-soft);
+  font-size:14px;
+  color:var(--ink-soft);
+}
+.registry-footer b{
+  display:block;
+  font-family:var(--font-caps);
+  font-size:10px;
+  letter-spacing:.28em;
+  color:var(--gold-deep);
+  margin-top:5px;
+}
+
+/* =========================================================
+   NATIVE MODAL DIALOG (MODERN WEB GUIDANCE)
+   ========================================================= */
+dialog{
+  margin:auto;
+  padding:0;
+  border:0;
+  background:transparent;
+  max-width:min(410px, calc(100vw - 24px));
+  width:100%;
+  overflow:visible;
+  color:var(--ink);
+}
+dialog:modal{
+  overscroll-behavior:contain;
+}
+dialog::backdrop{
+  background:rgba(48,22,34,.46);
+  -webkit-backdrop-filter:blur(5px);
+  backdrop-filter:blur(5px);
+  overflow:hidden;
+  overscroll-behavior:contain;
+}
+dialog[open]{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.modal-card{
+  position:relative;
+  width:100%;
+  border-radius:26px;
+  padding:22px 18px 20px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,235,242,.75), transparent 55%),
+    linear-gradient(180deg, #ffffff 0%, #fff6f9 100%);
+  border:1.5px solid var(--gold);
+  box-shadow:
+    inset 0 0 0 4px rgba(255,255,255,.75),
+    inset 0 0 0 5px rgba(197,155,67,.28),
+    0 24px 55px rgba(42,16,28,.34);
+  transform-origin:center center;
+  animation:modalIn .32s var(--ease-out);
+  transition:transform .45s var(--ease-out), opacity .35s ease;
+}
+@keyframes modalIn{
+  from{opacity:0;transform:translateY(16px) scale(.95)}
+  to{opacity:1;transform:none}
+}
+.modal-card.folding-out{
+  transform:scale(.62) rotateX(18deg);
+  opacity:0;
+  pointer-events:none;
+}
+
+.modal-close{
+  position:absolute;
+  top:12px;
+  right:12px;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--ink-soft);
+  border:1px solid var(--gold-line-soft);
+  background:rgba(255,255,255,.9);
+  transition:background .2s, color .2s;
+}
+.modal-close:hover,.modal-close:focus-visible{
+  background:var(--pink-tint);
+  color:var(--rose-deep);
+  outline:none;
+}
+
+.modal-top{
+  text-align:center;
+  padding:2px 24px 10px;
+}
+.modal-recipient{
+  display:inline-block;
+  font-family:var(--font-caps);
+  font-size:9.5px;
+  font-weight:600;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold-deep);
+  padding:3px 11px;
+  border-radius:999px;
+  border:1px solid var(--gold-line);
+  background:rgba(255,251,242,.92);
+}
+.modal-icon-badge{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  margin:10px auto 8px;
+  display:grid;
+  place-items:center;
+  border:1.2px solid var(--gold);
+  background:radial-gradient(circle at 30% 25%, #fff, var(--pink-tint));
+  color:var(--rose-deep);
+}
+.modal-icon-badge svg{
+  width:24px;
+  height:24px;
+  stroke:currentColor;
+  stroke-width:1.6;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.modal-title{
+  font-family:var(--font-caps);
+  font-weight:600;
+  font-size:18px;
+  letter-spacing:.08em;
+  color:var(--ink);
+  line-height:1.25;
+}
+.modal-subtitle{
+  font-size:15px;
+  color:var(--ink-soft);
+  font-style:italic;
+  margin-top:3px;
+}
+
+/* Amount selection */
+.section-label{
+  display:block;
+  font-family:var(--font-caps);
+  font-size:10px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold-deep);
+  margin:12px 0 8px;
+  text-align:center;
+}
+
+.amount-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:8px;
+}
+.amt-pill{
+  padding:11px 6px;
+  border-radius:14px;
+  border:1.2px solid var(--gold-line);
+  background:#fff;
+  font-family:var(--font-caps);
+  font-weight:600;
+  font-size:14.5px;
+  color:var(--ink);
+  transition:all .18s var(--ease-out);
+  box-shadow:0 2px 8px rgba(180,82,115,.05);
+}
+.amt-pill:hover,.amt-pill:focus-visible{
+  border-color:var(--gold);
+  background:#fff9fb;
+  outline:none;
+}
+.amt-pill[aria-pressed="true"]{
+  background:linear-gradient(135deg, #fff1f6 0%, #fdf4e3 100%);
+  border-color:var(--rose-deep);
+  color:var(--rose-deep);
+  box-shadow:0 4px 14px rgba(180,71,108,.18), inset 0 0 0 1px var(--rose);
+  transform:translateY(-1px);
+}
+
+.custom-input-wrap{
+  position:relative;
+  margin-top:10px;
+}
+.rupee-prefix{
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+  font-family:var(--font-caps);
+  font-weight:700;
+  font-size:18px;
+  color:var(--gold-deep);
+  pointer-events:none;
+}
+.custom-amount{
+  width:100%;
+  padding:12px 14px 12px 34px;
+  border-radius:14px;
+  border:1.2px solid var(--gold-line);
+  background:#fff;
+  font-family:var(--font-caps);
+  font-weight:600;
+  font-size:16px;
+  color:var(--ink);
+  outline:none;
+  transition:border-color .2s, box-shadow .2s;
+  -moz-appearance:textfield;
+}
+.custom-amount::-webkit-outer-spin-button,
+.custom-amount::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.custom-amount::placeholder{
+  font-family:var(--font-body);
+  font-weight:400;
+  font-style:italic;
+  color:#a88d96;
+  font-size:15.5px;
+}
+.custom-amount:focus{
+  border-color:var(--rose);
+  box-shadow:0 0 0 3px rgba(212,106,140,.16);
+}
+
+.blessing-input{
+  width:100%;
+  margin-top:9px;
+  padding:10px 14px;
+  border-radius:12px;
+  border:1px solid var(--gold-line-soft);
+  background:rgba(255,255,255,.92);
+  font-size:15px;
+  color:var(--ink);
+  outline:none;
+  transition:border-color .2s;
+}
+.blessing-input::placeholder{color:#a88d96;font-style:italic}
+.blessing-input:focus{border-color:var(--gold)}
+
+.form-error{
+  min-height:18px;
+  font-size:13.5px;
+  color:#c0395b;
+  text-align:center;
+  margin-top:6px;
+}
+
+.primary-btn{
+  width:100%;
+  margin-top:4px;
+  padding:14px 18px;
+  border-radius:999px;
+  font-family:var(--font-caps);
+  font-weight:600;
+  font-size:13px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#fff;
+  background:linear-gradient(135deg, #c9587e 0%, #b4476c 52%, #b98932 100%);
+  box-shadow:0 10px 24px rgba(180,71,108,.28), inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .16s var(--ease-out), box-shadow .2s;
+}
+.primary-btn:hover,.primary-btn:focus-visible{
+  box-shadow:0 12px 28px rgba(180,71,108,.36);
+  outline:none;
+}
+.primary-btn:active{transform:scale(.98)}
+
+/* Step 2: UPI confirmation panel inside modal */
+.upi-panel{
+  display:none;
+  text-align:center;
+  padding-top:4px;
+}
+.upi-panel.active{display:block;animation:fadeUp .3s var(--ease-out)}
+.amount-stage.hidden{display:none}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:none}
+}
+
+.upi-summary-box{
+  margin:10px 0 14px;
+  padding:14px 12px;
+  border-radius:16px;
+  background:linear-gradient(180deg, #fff9fb, #fffdf8);
+  border:1px dashed var(--gold);
+}
+.upi-amount-big{
+  font-family:var(--font-caps);
+  font-size:30px;
+  font-weight:700;
+  color:var(--rose-deep);
+  line-height:1.1;
+}
+.upi-vpa-row{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-top:8px;
+  padding:5px 10px;
+  border-radius:999px;
+  background:#fff;
+  border:1px solid var(--gold-line-soft);
+  font-size:13.5px;
+  color:var(--ink-soft);
+}
+.copy-vpa-btn{
+  font-family:var(--font-caps);
+  font-size:9.5px;
+  font-weight:600;
+  letter-spacing:.12em;
+  color:var(--gold-deep);
+  padding:2px 7px;
+  border-radius:999px;
+  background:var(--pink-tint);
+}
+.upi-hint{
+  font-size:14.5px;
+  line-height:1.38;
+  color:var(--ink-soft);
+  margin-bottom:14px;
+}
+.upi-hint.returned{
+  color:var(--rose-deep);
+  font-weight:600;
+}
+.confirm-paid-btn{
+  background:linear-gradient(135deg, #c59b43 0%, #c9587e 55%, #b4476c 100%);
+}
+.confirm-paid-btn.pulse-ready{
+  animation:gentlePulse 1.5s ease-in-out infinite;
+}
+@keyframes gentlePulse{
+  0%,100%{transform:scale(1);box-shadow:0 10px 24px rgba(180,71,108,.3)}
+  50%{transform:scale(1.025);box-shadow:0 14px 32px rgba(197,155,67,.48)}
+}
+
+.upi-secondary-row{
+  display:flex;
+  justify-content:center;
+  gap:16px;
+  margin-top:12px;
+}
+.text-link-btn{
+  font-family:var(--font-caps);
+  font-size:10px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gold-deep);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+/* =========================================================
+   3D ENVELOPE FOLD, MONEY INSERT & CURVED LAUNCH STAGE
+   ========================================================= */
+.envelope-stage{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  pointer-events:none;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  perspective:1100px;
+  overflow:hidden;
+}
+.envelope-stage.active{
+  display:flex;
+  pointer-events:auto;
+}
+
+.envelope-scrim{
+  position:absolute;
+  inset:0;
+  background:rgba(52,24,36,.36);
+  -webkit-backdrop-filter:blur(4px);
+  backdrop-filter:blur(4px);
+  opacity:0;
+  transition:opacity .35s ease;
+}
+.envelope-stage.active .envelope-scrim{opacity:1}
+.envelope-stage.launching .envelope-scrim{opacity:0}
+
+/* Moving envelope carrier (driven by bounce CSS, then JS Bezier flight) */
+.env-carrier{
+  position:relative;
+  width:276px;
+  height:184px;
+  perspective:900px;
+  will-change:transform, opacity;
+  opacity:0;
+  transform:scale(1.16) rotateX(-14deg);
+  transition:opacity .32s ease, transform .55s var(--ease-out);
+}
+.env-carrier.visible{
+  opacity:1;
+  transform:scale(1) rotateX(0deg);
+}
+
+/* Anticipation bounce before launch */
+.env-carrier.bounce-left{
+  animation:envBounceLeft .46s cubic-bezier(.36,.07,.19,.97) forwards;
+}
+.env-carrier.bounce-right{
+  animation:envBounceRight .46s cubic-bezier(.36,.07,.19,.97) forwards;
+}
+@keyframes envBounceLeft{
+  0%{transform:translate3d(0,0,0) scale(1,1) rotate(0deg)}
+  34%{transform:translate3d(10px,18px,0) scale(1.09,.88) rotate(5deg)}
+  68%{transform:translate3d(-8px,-22px,0) scale(.94,1.08) rotate(-8deg)}
+  100%{transform:translate3d(-6px,-14px,0) scale(1,1) rotate(-10deg)}
+}
+@keyframes envBounceRight{
+  0%{transform:translate3d(0,0,0) scale(1,1) rotate(0deg)}
+  34%{transform:translate3d(-10px,18px,0) scale(1.09,.88) rotate(-5deg)}
+  68%{transform:translate3d(8px,-22px,0) scale(.94,1.08) rotate(8deg)}
+  100%{transform:translate3d(6px,-14px,0) scale(1,1) rotate(10deg)}
+}
+
+/* Envelope Back Plate */
+.env-back{
+  position:absolute;
+  inset:0;
+  border-radius:14px;
+  background:linear-gradient(180deg, #fae0e8 0%, #f5cedb 100%);
+  border:1.5px solid var(--gold);
+  box-shadow:0 22px 48px rgba(58,20,36,.32);
+}
+
+/* Clipping chamber so bills visibly slide INTO the envelope */
+.money-slot{
+  position:absolute;
+  left:10px;
+  right:10px;
+  top:-135px;
+  bottom:8px;
+  overflow:hidden;
+  border-radius:0 0 10px 10px;
+  z-index:2;
+  pointer-events:none;
+}
+
+/* Cash / Shagun Notes Stack */
+.money-bundle{
+  position:absolute;
+  left:50%;
+  bottom:150px; /* starts above envelope opening */
+  width:214px;
+  height:106px;
+  transform:translateX(-50%) translateY(-40px) scale(.86) rotate(-3deg);
+  opacity:0;
+  transition:transform .78s cubic-bezier(.22,1,.36,1), opacity .28s ease;
+}
+.money-bundle.show{
+  opacity:1;
+  transform:translateX(-50%) translateY(-8px) scale(1) rotate(0deg);
+}
+.money-bundle.insert{
+  opacity:1;
+  transform:translateX(-50%) translateY(144px) scale(.96) rotate(0deg);
+  transition:transform .72s cubic-bezier(.45,0,.2,1);
+}
+
+.banknote{
+  position:absolute;
+  inset:0;
+  border-radius:10px;
+  border:1.5px solid #c59b43;
+  box-shadow:0 6px 14px rgba(50,30,15,.16);
+}
+.banknote.back-2{
+  background:linear-gradient(135deg, #e7f6ea 0%, #cdebd4 100%);
+  transform:translate(-7px,-9px) rotate(-6deg);
+}
+.banknote.back-1{
+  background:linear-gradient(135deg, #fde8f1 0%, #f7cde0 100%);
+  transform:translate(7px,-5px) rotate(4.5deg);
+}
+.banknote.front{
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255,255,255,.75), transparent 55%),
+    linear-gradient(135deg, #fff8e6 0%, #f7e2b2 48%, #f8d8e4 100%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:8px 12px;
+}
+.banknote.front::before{
+  content:"";
+  position:absolute;
+  inset:6px;
+  border-radius:6px;
+  border:1px dashed rgba(158,116,34,.55);
+}
+.note-kicker{
+  font-family:var(--font-caps);
+  font-size:8px;
+  letter-spacing:.26em;
+  color:var(--gold-deep);
+}
+.note-amount{
+  font-family:var(--font-caps);
+  font-weight:700;
+  font-size:25px;
+  color:#7e2c4b;
+  line-height:1.15;
+  margin-top:2px;
+}
+.note-from{
+  font-size:12px;
+  font-style:italic;
+  color:var(--ink-soft);
+  max-width:175px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* Side Flaps (fold in from left & right in 3D) */
+.env-flap-left,.env-flap-right{
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:52%;
+  z-index:3;
+  transition:transform .52s var(--ease-out);
+  backface-visibility:hidden;
+}
+.env-flap-left{
+  left:0;
+  clip-path:polygon(0 0, 100% 50%, 0 100%);
+  background:linear-gradient(135deg, #fff5f8 0%, #fbdce7 100%);
+  transform-origin:left center;
+  transform:rotateY(-82deg);
+}
+.env-flap-right{
+  right:0;
+  clip-path:polygon(100% 0, 0 50%, 100% 100%);
+  background:linear-gradient(225deg, #fff5f8 0%, #f9d4e1 100%);
+  transform-origin:right center;
+  transform:rotateY(82deg);
+}
+.env-carrier.folded-sides .env-flap-left,
+.env-carrier.folded-sides .env-flap-right{
+  transform:rotateY(0deg);
+}
+
+/* Bottom Pocket Flap (folds up in 3D, hides inserted money behind it) */
+.env-pocket{
+  position:absolute;
+  inset:0;
+  z-index:4;
+  border-radius:14px;
+  overflow:hidden;
+  transform-origin:bottom center;
+  transform:rotateX(76deg);
+  transition:transform .55s var(--ease-out);
+}
+.env-carrier.folded-sides .env-pocket{
+  transform:rotateX(0deg);
+}
+.env-pocket-shape{
+  position:absolute;
+  inset:0;
+  clip-path:polygon(0 100%, 50% 42%, 100% 100%);
+  background:linear-gradient(180deg, #fffafc 0%, #fce5ee 100%);
+}
+.env-pocket-gold{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.env-to-label{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:14px;
+  text-align:center;
+  font-family:var(--font-caps);
+  font-size:9.5px;
+  letter-spacing:.2em;
+  color:var(--gold-deep);
+  z-index:5;
+  opacity:0;
+  transition:opacity .35s ease .2s;
+}
+.env-carrier.folded-sides .env-to-label{opacity:1}
+
+/* Top Triangular Closing Flap */
+.env-flap-top{
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  height:112px;
+  z-index:1; /* behind money while open */
+  transform-origin:top center;
+  transform:rotateX(176deg);
+  transition:transform .6s cubic-bezier(.32,.04,.24,1);
+  filter:drop-shadow(0 5px 8px rgba(140,60,90,.16));
+}
+.env-flap-top svg{
+  width:100%;
+  height:100%;
+  display:block;
+}
+.env-carrier.sealed .env-flap-top{
+  z-index:6;
+  transform:rotateX(0deg);
+}
+
+/* Gold Wax Seal */
+.env-wax-seal{
+  position:absolute;
+  left:50%;
+  top:94px;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  transform:translate(-50%,-50%) scale(0) rotate(-25deg);
+  z-index:8;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle at 32% 28%, #f9e6ad 0%, #d8ae55 56%, #a67723 100%);
+  border:2px solid rgba(255,246,214,.75);
+  box-shadow:0 6px 16px rgba(120,76,18,.35), inset 0 1px 4px rgba(255,255,255,.7);
+  font-family:var(--font-script);
+  font-size:20px;
+  color:#5c3b0e;
+  opacity:0;
+  transition:transform .42s var(--ease-spring), opacity .22s ease;
+}
+.env-carrier.wax-stamped .env-wax-seal{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1) rotate(0deg);
+}
+
+/* Status caption under envelope during animation */
+.env-caption{
+  position:fixed;
+  left:50%;
+  top:calc(50% + 126px);
+  transform:translateX(-50%);
+  font-family:var(--font-caps);
+  font-size:11px;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:#fff;
+  text-shadow:0 2px 10px rgba(45,18,30,.65);
+  white-space:nowrap;
+  opacity:0;
+  transition:opacity .3s ease;
+  pointer-events:none;
+}
+.env-caption.show{opacity:1}
+
+/* Flight sparkle particles */
+.sparkle-dot{
+  position:fixed;
+  pointer-events:none;
+  z-index:10000;
+  will-change:transform, opacity;
+}
+
+/* =========================================================
+   THANK YOU CELEBRATION CARD
+   ========================================================= */
+.thankyou-overlay{
+  position:fixed;
+  inset:0;
+  z-index:10001;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(48,22,34,.42);
+  -webkit-backdrop-filter:blur(5px);
+  backdrop-filter:blur(5px);
+}
+.thankyou-overlay.show{
+  display:flex;
+  animation:fadeUp .35s var(--ease-out);
+}
+.thankyou-card{
+  width:100%;
+  max-width:360px;
+  text-align:center;
+  padding:28px 22px 24px;
+  border-radius:26px;
+  background:linear-gradient(180deg, #ffffff 0%, #fff4f8 100%);
+  border:1.5px solid var(--gold);
+  box-shadow:
+    inset 0 0 0 4px rgba(255,255,255,.75),
+    inset 0 0 0 5px var(--gold-line-soft),
+    0 24px 55px rgba(42,16,28,.32);
+}
+.thankyou-heart{
+  width:56px;
+  height:56px;
+  margin:0 auto 10px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle at 30% 25%, #fff, var(--pink-tint));
+  border:1.5px solid var(--gold);
+  color:var(--rose-deep);
+}
+.thankyou-card h2{
+  font-family:var(--font-script);
+  font-weight:400;
+  font-size:40px;
+  line-height:1.05;
+  color:var(--rose-deep);
+}
+.thankyou-card p{
+  font-size:16px;
+  line-height:1.45;
+  color:var(--ink-soft);
+  margin-top:8px;
+}
+.thankyou-meta{
+  margin:14px 0 18px;
+  padding:10px 12px;
+  border-radius:14px;
+  background:rgba(255,255,255,.9);
+  border:1px solid var(--gold-line-soft);
+  font-family:var(--font-caps);
+  font-size:11.5px;
+  letter-spacing:.12em;
+  color:var(--gold-deep);
+}
+
+@media (max-width:360px){
+  .gold-frame{padding:14px 9px 22px}
+  .split-grid,.split-headers{gap:10px}
+  .gift-card{padding:11px 7px 10px}
+  .gift-title{font-size:10.5px}
+  .gift-desc{font-size:12px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.2s !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<main class="page-shell">
+  <div class="gold-frame">
+    <!-- Ornate Gold Corner Flourishes -->
+    <svg class="corner-ornament tl" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22V6a4 4 0 0 1 4-4h16M6 16V8a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5 5l3 3" stroke="currentColor" stroke-width="1.2"/></svg>
+    <svg class="corner-ornament tr" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22V6a4 4 0 0 1 4-4h16M6 16V8a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5 5l3 3" stroke="currentColor" stroke-width="1.2"/></svg>
+    <svg class="corner-ornament bl" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22V6a4 4 0 0 1 4-4h16M6 16V8a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5 5l3 3" stroke="currentColor" stroke-width="1.2"/></svg>
+    <svg class="corner-ornament br" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22V6a4 4 0 0 1 4-4h16M6 16V8a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5 5l3 3" stroke="currentColor" stroke-width="1.2"/></svg>
+
+    <!-- Top Navigation & Sound Toggle -->
+    <div class="top-bar">
+      <a class="back-link" href="index.html">
+        <span aria-hidden="true">&#8592;</span> Invitation
+      </a>
+      <button type="button" class="sound-btn" id="soundToggle" aria-label="Mute sound effects" aria-pressed="false" title="Toggle sound">
+        <svg id="soundIconOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+        <svg id="soundIconOff" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+    </div>
+
+    <!-- Header -->
+    <header class="hero-header">
+      <p class="kicker">॥ Blessings &amp; Shagun ॥</p>
+      <h1 class="hero-title">Wedding Registry</h1>
+      <p class="couple-names">GEHENA <span>&amp;</span> ADARSH</p>
+      <p class="hero-note">Your presence is our greatest gift. If you'd like to spoil us a little, pick a cute wish below!</p>
+    </header>
+
+    <div class="gold-divider" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"/></svg>
+    </div>
+
+    <!-- TWO COLUMNS: GEHENA GETS | ADARSH GETS -->
+    <section class="split-section" aria-label="Individual gifts for Gehena and Adarsh">
+      <div class="split-headers">
+        <div class="col-head bride">
+          <small>The Bride</small>
+          <h2>Gehena Gets</h2>
+        </div>
+        <div class="split-badge" aria-hidden="true">&amp;</div>
+        <div class="col-head groom">
+          <small>The Groom</small>
+          <h2>Adarsh Gets</h2>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="gift-col" id="gehenaList"></div>
+        <div class="gift-col" id="adarshList"></div>
+      </div>
+    </section>
+
+    <div class="gold-divider" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-4.6-9.2-8.6C1 9.2 3.2 5.5 6.8 5.5c2.1 0 3.7 1.1 5.2 2.8 1.5-1.7 3.1-2.8 5.2-2.8 3.6 0 5.8 3.7 4 6.9C19 16.4 12 21 12 21z"/></svg>
+    </div>
+
+    <!-- COMBINED GIFTS AT BOTTOM -->
+    <section class="combined-section" aria-labelledby="combinedHeading">
+      <div class="combined-header">
+        <small>Combined Wishes · For Both</small>
+        <h2 id="combinedHeading">Together Forever</h2>
+      </div>
+
+      <div id="combinedFeatured"></div>
+      <div class="combined-grid" id="combinedList"></div>
+    </section>
+
+    <footer class="registry-footer">
+      Every little blessing means the world to us.
+      <b>10 · 02 · 2027 · WITH LOVE</b>
+    </footer>
+  </div>
+</main>
+
+<!-- ===================== GIFT AMOUNT MODAL (NATIVE DIALOG) ===================== -->
+<dialog id="giftDialog" closedby="any" aria-labelledby="modalTitle">
+  <div class="modal-card" id="modalCard">
+    <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close gift modal">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+
+    <div class="modal-top">
+      <span class="modal-recipient" id="modalRecipient">For Gehena</span>
+      <div class="modal-icon-badge" id="modalIcon"></div>
+      <h1 class="modal-title" id="modalTitle">Gift Title</h1>
+      <p class="modal-subtitle" id="modalSubtitle">Gift description</p>
+    </div>
+
+    <!-- STEP 1: SELECT / ENTER AMOUNT -->
+    <div class="amount-stage" id="amountStage">
+      <span class="section-label">Choose a Shagun Amount</span>
+      <div class="amount-grid" id="amountGrid" role="group" aria-label="Suggested gift amounts">
+        <button type="button" class="amt-pill" data-amt="501" aria-pressed="false">₹501</button>
+        <button type="button" class="amt-pill" data-amt="1100" aria-pressed="false">₹1,100</button>
+        <button type="button" class="amt-pill" data-amt="2100" aria-pressed="true">₹2,100</button>
+        <button type="button" class="amt-pill" data-amt="5100" aria-pressed="false">₹5,100</button>
+        <button type="button" class="amt-pill" data-amt="11000" aria-pressed="false">₹11,000</button>
+        <button type="button" class="amt-pill" data-amt="custom" aria-pressed="false">Custom</button>
+      </div>
+
+      <div class="custom-input-wrap">
+        <span class="rupee-prefix" aria-hidden="true">₹</span>
+        <input
+          id="customAmountInput"
+          class="custom-amount"
+          type="number"
+          inputmode="numeric"
+          min="1"
+          max="500000"
+          step="1"
+          placeholder="Or enter custom amount"
+          aria-label="Custom gift amount in rupees"
+        />
+      </div>
+
+      <input
+        id="blessingInput"
+        class="blessing-input"
+        type="text"
+        maxlength="48"
+        placeholder="Your name or short blessing (optional)"
+        aria-label="Your name or short blessing"
+      />
+
+      <p class="form-error" id="formError" role="alert"></p>
+
+      <button type="button" class="primary-btn" id="sendUpiBtn" autofocus>
+        Send ₹2,100 via UPI
+      </button>
+    </div>
+
+    <!-- STEP 2: UPI HAND-OFF & PAYMENT DONE CONFIRMATION -->
+    <div class="upi-panel" id="upiPanel">
+      <div class="upi-summary-box">
+        <div class="upi-amount-big" id="upiSummaryAmt">₹2,100</div>
+        <div class="upi-vpa-row">
+          <span id="upiVpaDisplay">adarshgehena@upi</span>
+          <button type="button" class="copy-vpa-btn" id="copyVpaBtn">Copy</button>
+        </div>
+      </div>
+
+      <p class="upi-hint" id="upiHint">
+        Opening your UPI app&hellip; Once your payment is complete, tap below to seal &amp; send your shagun envelope!
+      </p>
+
+      <button type="button" class="primary-btn confirm-paid-btn" id="confirmPaidBtn">
+        Payment Done &mdash; Send Envelope &#10024;
+      </button>
+
+      <div class="upi-secondary-row">
+        <a class="text-link-btn" id="reopenUpiLink" href="#">Re-open UPI App</a>
+        <button type="button" class="text-link-btn" id="changeAmtBtn">&#8592; Change Amount</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- ===================== 3D ENVELOPE FOLD & LAUNCH STAGE ===================== -->
+<div class="envelope-stage" id="envelopeStage" aria-hidden="true">
+  <div class="envelope-scrim"></div>
+
+  <div class="env-carrier" id="envCarrier">
+    <div class="env-back"></div>
+
+    <!-- Money clipping chamber (slides notes INSIDE the envelope) -->
+    <div class="money-slot">
+      <div class="money-bundle" id="moneyBundle">
+        <div class="banknote back-2"></div>
+        <div class="banknote back-1"></div>
+        <div class="banknote front">
+          <span class="note-kicker">SHAGUN GIFT</span>
+          <span class="note-amount" id="envNoteAmount">₹2,100</span>
+          <span class="note-from" id="envNoteFrom">With Love &amp; Blessings</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Side folding flaps -->
+    <div class="env-flap-left"></div>
+    <div class="env-flap-right"></div>
+
+    <!-- Front bottom pocket -->
+    <div class="env-pocket">
+      <div class="env-pocket-shape"></div>
+      <svg class="env-pocket-gold" viewBox="0 0 276 184" preserveAspectRatio="none">
+        <polyline points="2,182 138,78 274,182" fill="none" stroke="#c59b43" stroke-width="1.6" stroke-opacity=".85"/>
+        <rect x="6" y="6" width="264" height="172" rx="10" fill="none" stroke="#c59b43" stroke-width="1" stroke-opacity=".4"/>
+      </svg>
+    </div>
+
+    <div class="env-to-label" id="envToLabel">FOR GEHENA</div>
+
+    <!-- Top closing flap -->
+    <div class="env-flap-top">
+      <svg viewBox="0 0 276 112" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="flapGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff8fa"/>
+            <stop offset="100%" stop-color="#f8d4e1"/>
+          </linearGradient>
+        </defs>
+        <polygon points="0,0 276,0 138,106" fill="url(#flapGrad)" stroke="#c59b43" stroke-width="1.6"/>
+        <polyline points="14,6 138,96 262,6" fill="none" stroke="#c59b43" stroke-width="1" stroke-opacity=".55"/>
+      </svg>
+    </div>
+
+    <!-- Gold Wax Seal -->
+    <div class="env-wax-seal">A&amp;G</div>
+  </div>
+
+  <div class="env-caption" id="envCaption">FOLDING YOUR SHAGUN ENVELOPE&hellip;</div>
+</div>
+
+<!-- ===================== THANK YOU CELEBRATION ===================== -->
+<div class="thankyou-overlay" id="thankyouOverlay" role="status" aria-live="polite">
+  <div class="thankyou-card">
+    <div class="thankyou-heart" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </div>
+    <h2>Shagun Sent!</h2>
+    <p>Thank you for showering us with your love, warmth, and blessings as we begin our forever.</p>
+    <div class="thankyou-meta" id="thankyouMeta">₹2,100 · Honeymoon Fund</div>
+    <button type="button" class="primary-btn" id="thankyouCloseBtn">Back to Registry</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================
+     UPI CONFIGURATION (AUTO-OVERRIDDEN FROM SERVER .env)
+     ========================================================= */
+  const SERVER_CTX = window.__INVITE_CTX__ || {};
+  const REGISTRY_CONFIG = {
+    upi: SERVER_CTX.upi || {
+      gehena:   { pa: 'gehena@upi',        pn: 'Gehena Rajpurohit' },
+      adarsh:   { pa: 'adarsh@upi',        pn: 'Adarsh Dubey' },
+      combined: { pa: 'adarshgehena@upi',  pn: 'Adarsh and Gehena' }
+    }
+  };
+
+  // Wire back link strictly to the guest's allowed invite route (or hide if Registry-only)
+  const backLinkEl = document.querySelector('.back-link');
+  if (backLinkEl && 'backUrl' in SERVER_CTX) {
+    if (!SERVER_CTX.backUrl) {
+      backLinkEl.style.visibility = 'hidden';
+      backLinkEl.style.pointerEvents = 'none';
+      backLinkEl.setAttribute('aria-hidden', 'true');
+      backLinkEl.setAttribute('tabindex', '-1');
+    } else {
+      backLinkEl.href = SERVER_CTX.backUrl;
+      if (SERVER_CTX.backLabel) {
+        backLinkEl.innerHTML = `<span aria-hidden="true">&#8592;</span> ${SERVER_CTX.backLabel}`;
+      }
+    }
+  }
+
+  /* =========================================================
+     GIFT CATALOG (CUTE OPTIONS FOR GEHENA, ADARSH & BOTH)
+     ========================================================= */
+  const ICONS = {
+    jhumka:   '<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v3"/><path d="M7 15a5 5 0 0 1 10 0Z"/><path d="M8 15v2m4-2v3m4-3v2"/><circle cx="8" cy="18.5" r=".7" fill="currentColor"/><circle cx="12" cy="19.5" r=".7" fill="currentColor"/><circle cx="16" cy="18.5" r=".7" fill="currentColor"/></svg>',
+    glow:     '<svg viewBox="0 0 24 24"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/><path d="M5 16l.6 1.4L7 18l-1.4.6L5 20l-.6-1.4L3 18l1.4-.6Z"/></svg>',
+    cafe:     '<svg viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M7 5c0-1 1-1.5 1-2.5M11 5c0-1 1-1.5 1-2.5"/></svg>',
+    bag:      '<svg viewBox="0 0 24 24"><path d="M6 9h12l1.2 10a2 2 0 0 1-2 2H6.8a2 2 0 0 1-2-2L6 9Z"/><path d="M9 9V6.5a3 3 0 0 1 6 0V9"/><path d="M10 13h4"/></svg>',
+    spa:      '<svg viewBox="0 0 24 24"><path d="M12 4c-2.2 3.2-2.2 7.2 0 10.5 2.2-3.3 2.2-7.3 0-10.5Z"/><path d="M12 14.5C8.5 13 6 10 6 6.8c3 .8 5 3.6 6 7.7Z"/><path d="M12 14.5c3.5-1.5 6-4.5 6-7.7-3 .8-5 3.6-6 7.7Z"/><path d="M5 19h14"/></svg>',
+    books:    '<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v16H6.5A2.5 2.5 0 0 0 4 21.5Z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v16h5.5a2.5 2.5 0 0 1 2.5 2.5Z"/></svg>',
+
+    gadget:   '<svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg>',
+    coffee:   '<svg viewBox="0 0 24 24"><path d="M6 8h11v7a4 4 0 0 1-4 4h-3a4 4 0 0 1-4-4V8Z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2"/><path d="M5 21h13"/><path d="M9.5 4.5v1.5M13.5 4.5v1.5"/></svg>',
+    gaming:   '<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="10" rx="4"/><path d="M8 11v4M6 13h4"/><circle cx="15.5" cy="12" r=".8" fill="currentColor"/><circle cx="17.5" cy="14" r=".8" fill="currentColor"/></svg>',
+    watch:    '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M12 9.5V12l1.8 1.2"/><path d="M9.5 6.8l.6-3.3h3.8l.6 3.3M9.5 17.2l.6 3.3h3.8l.6-3.3"/></svg>',
+    roadtrip: '<svg viewBox="0 0 24 24"><path d="M5 15l1.5-5a2 2 0 0 1 1.9-1.4h7.2a2 2 0 0 1 1.9 1.4L19 15"/><rect x="3.5" y="14.5" width="17" height="4" rx="1.5"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/></svg>',
+    chef:     '<svg viewBox="0 0 24 24"><path d="M7 13a4 4 0 0 1-.8-7.9A4.5 4.5 0 0 1 15 4.2a4 4 0 0 1 2 7.8V18H7v-5Z"/><path d="M7 18v2h10v-2"/></svg>',
+
+    plane:    '<svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5Z"/></svg>',
+    home:     '<svg viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M12 16.5s-2.5-1.6-2.5-3.2a1.5 1.5 0 0 1 2.5-1.1 1.5 1.5 0 0 1 2.5 1.1c0 1.6-2.5 3.2-2.5 3.2Z"/></svg>',
+    datenight:'<svg viewBox="0 0 24 24"><path d="M8 3h8l-1 6a3 3 0 0 1-6 0L8 3Z"/><path d="M12 12v8M9 20h6"/><path d="M18.5 5.5l.7 1.3 1.3.7-1.3.7-.7 1.3-.7-1.3-1.3-.7 1.3-.7Z"/></svg>',
+    cats:     '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="4.2" ry="3.4"/><circle cx="7" cy="10.5" r="1.7"/><circle cx="10.2" cy="8.2" r="1.7"/><circle cx="13.8" cy="8.2" r="1.7"/><circle cx="17" cy="10.5" r="1.7"/></svg>',
+    camera:   '<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7l1.5-2.5h5L16 7"/><circle cx="12" cy="13.5" r="3.2"/></svg>'
+  };
+
+  const GIFTS = {
+    gehena: [
+      { id: 'g-saree',  title: 'Saree & Jhumkas',   desc: 'One more festive look is never enough', icon: 'jhumka', defaultAmt: 2100 },
+      { id: 'g-glow',   title: 'Bridal Glow Kit',   desc: 'Skincare & serums for endless radiance', icon: 'glow',   defaultAmt: 1100 },
+      { id: 'g-cafe',   title: 'Matcha & Cafe Dates', desc: 'Iced lattes, croissants & cozy corners', icon: 'cafe',   defaultAmt: 501  },
+      { id: 'g-spa',    title: 'Spa & Pamper Day',  desc: 'Post-wedding relaxation she deserves',  icon: 'spa',    defaultAmt: 2100 },
+      { id: 'g-bag',    title: 'Heels & Handbags',  desc: 'Stepping into married life in style',   icon: 'bag',    defaultAmt: 5100 },
+      { id: 'g-books',  title: 'Cozy Book Shelf',   desc: 'Fresh reads for slow Sunday mornings',  icon: 'books',  defaultAmt: 1100 }
+    ],
+    adarsh: [
+      { id: 'a-gadget', title: 'Tech & Gear Fund',  desc: 'That shiny gadget on his wishlist',     icon: 'gadget',   defaultAmt: 2100 },
+      { id: 'a-coffee', title: 'Filter Coffee Stash', desc: 'Fuel for late nights & happy mornings', icon: 'coffee',   defaultAmt: 501  },
+      { id: 'a-gaming', title: 'Game Night Fund',   desc: 'Controllers charged & snacks stocked',  icon: 'gaming',   defaultAmt: 1100 },
+      { id: 'a-watch',  title: 'Sneakers & Watch',  desc: 'Looking dapper on every date night',    icon: 'watch',    defaultAmt: 5100 },
+      { id: 'a-road',   title: 'Scenic Road Trips', desc: 'Playlist up, windows down, pure joy',   icon: 'roadtrip', defaultAmt: 2100 },
+      { id: 'a-chef',   title: 'Chef Mode Toys',    desc: 'Wait till you try his Sunday brunch',   icon: 'chef',     defaultAmt: 1100 }
+    ],
+    combined: [
+      { id: 'c-honeymoon', featured: true, title: 'Fund Our Honeymoon', desc: 'Sunsets, seaside mornings & our very first trip as husband and wife', icon: 'plane', defaultAmt: 5100 },
+      { id: 'c-home',      title: 'Our First Home Nest', desc: 'Warm lamps, soft rugs & cozy corners', icon: 'home',      defaultAmt: 2100 },
+      { id: 'c-dates',     title: 'Date Night Jar',      desc: 'Candlelit dinners & midnight gelato',  icon: 'datenight', defaultAmt: 1100 },
+      { id: 'c-cats',      title: 'Treats for Our 3 Cats', desc: 'Royal feasts & plush beds for the trio', icon: 'cats',    defaultAmt: 1100 },
+      { id: 'c-memories',  title: 'Weekend Escapes',     desc: 'Polaroids, hills & brand new stories', icon: 'camera',    defaultAmt: 2100 }
+    ]
+  };
+
+  /* =========================================================
+     WEB AUDIO SYNTHESIZER (PAPER FOLD, CHIME, BOUNCE, SWOOSH)
+     ========================================================= */
+  const SoundFX = (() => {
+    let ctx = null;
+    let muted = false;
+
+    function ensureCtx() {
+      if (muted) return null;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!ctx) ctx = new AC();
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      return ctx;
+    }
+
+    function createNoiseBuffer(audioCtx, durationSec) {
+      const len = Math.floor(audioCtx.sampleRate * durationSec);
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      let lastOut = 0;
+      for (let i = 0; i < len; i++) {
+        const white = Math.random() * 2 - 1;
+        // Slightly pinked noise for warm paper / air texture
+        data[i] = (lastOut + 0.08 * white) / 1.08;
+        lastOut = data[i];
+      }
+      return buf;
+    }
+
+    return {
+      isMuted: () => muted,
+      toggleMute() {
+        muted = !muted;
+        return muted;
+      },
+      unlock() {
+        ensureCtx();
+      },
+      paperFold() {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const src = c.createBufferSource();
+        src.buffer = createNoiseBuffer(c, 0.24);
+        const filter = c.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1100, now);
+        filter.frequency.exponentialRampToValueAtTime(520, now + 0.2);
+        filter.Q.value = 1.4;
+
+        const gain = c.createGain();
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.22, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+        src.connect(filter).connect(gain).connect(c.destination);
+        src.start(now);
+        src.stop(now + 0.24);
+      },
+      sealChime() {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const notes = [880, 1108.73, 1318.51]; // A5, C#6, E6
+        notes.forEach((freq, idx) => {
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = 'triangle';
+          const t = now + idx * 0.055;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.075, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.42);
+          osc.connect(gain).connect(c.destination);
+          osc.start(t);
+          osc.stop(t + 0.45);
+        });
+      },
+      bouncePop() {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(210, now);
+        osc.frequency.exponentialRampToValueAtTime(490, now + 0.13);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.11, now + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.connect(gain).connect(c.destination);
+        osc.start(now);
+        osc.stop(now + 0.18);
+      },
+      swoosh() {
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime;
+
+        // 1. Sweeping airy bandpass noise (the crisp swoosh)
+        const src = c.createBufferSource();
+        src.buffer = createNoiseBuffer(c, 0.92);
+
+        const filter = c.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.Q.setValueAtTime(2.0, now);
+        filter.frequency.setValueAtTime(220, now);
+        filter.frequency.exponentialRampToValueAtTime(2400, now + 0.34);
+        filter.frequency.exponentialRampToValueAtTime(420, now + 0.86);
+
+        const gain = c.createGain();
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.55, now + 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.88);
+
+        src.connect(filter).connect(gain).connect(c.destination);
+        src.start(now);
+        src.stop(now + 0.9);
+
+        // 2. Subtle airy whistle tail for magical lift-off feel
+        const osc = c.createOscillator();
+        const oGain = c.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(1080, now + 0.45);
+        osc.frequency.exponentialRampToValueAtTime(760, now + 0.72);
+        oGain.gain.setValueAtTime(0.001, now);
+        oGain.gain.linearRampToValueAtTime(0.045, now + 0.18);
+        oGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.74);
+        osc.connect(oGain).connect(c.destination);
+        osc.start(now);
+        osc.stop(now + 0.76);
+      }
+    };
+  })();
+
+  /* =========================================================
+     RENDER REGISTRY CARDS
+     ========================================================= */
+  const formatINR = (num) => '₹' + Number(num).toLocaleString('en-IN');
+
+  function makeCardButton(item, side) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    const extraClass = item.featured
+      ? 'featured-card'
+      : side === 'gehena' ? 'bride-card' : side === 'adarsh' ? 'groom-card' : 'together-card';
+    btn.className = `gift-card ${extraClass}`;
+    btn.dataset.giftId = item.id;
+    btn.dataset.side = side;
+
+    if (item.featured) {
+      btn.innerHTML = `
+        <div class="gift-icon" aria-hidden="true">${ICONS[item.icon]}</div>
+        <div class="featured-body">
+          <span class="featured-tag">MOST LOVED WISH</span>
+          <div class="gift-title">${item.title}</div>
+          <div class="gift-desc">${item.desc}</div>
+          <span class="gift-cta">Contribute &#8594;</span>
+        </div>
+      `;
+    } else {
+      btn.innerHTML = `
+        <div class="gift-icon" aria-hidden="true">${ICONS[item.icon]}</div>
+        <div class="gift-title">${item.title}</div>
+        <div class="gift-desc">${item.desc}</div>
+        <span class="gift-cta">Gift &#8594;</span>
+      `;
+    }
+
+    btn.addEventListener('click', () => openGiftModal(item, side));
+    return btn;
+  }
+
+  const gehenaList = document.getElementById('gehenaList');
+  const adarshList = document.getElementById('adarshList');
+  const combinedFeatured = document.getElementById('combinedFeatured');
+  const combinedList = document.getElementById('combinedList');
+
+  GIFTS.gehena.forEach((g) => gehenaList.appendChild(makeCardButton(g, 'gehena')));
+  GIFTS.adarsh.forEach((g) => adarshList.appendChild(makeCardButton(g, 'adarsh')));
+  GIFTS.combined.forEach((g) => {
+    if (g.featured) combinedFeatured.appendChild(makeCardButton(g, 'combined'));
+    else combinedList.appendChild(makeCardButton(g, 'combined'));
+  });
+
+  /* =========================================================
+     SOUND TOGGLE
+     ========================================================= */
+  const soundToggle = document.getElementById('soundToggle');
+  const soundIconOn = document.getElementById('soundIconOn');
+  const soundIconOff = document.getElementById('soundIconOff');
+  soundToggle.addEventListener('click', () => {
+    const isMuted = SoundFX.toggleMute();
+    soundToggle.setAttribute('aria-pressed', String(isMuted));
+    soundToggle.setAttribute('aria-label', isMuted ? 'Unmute sound effects' : 'Mute sound effects');
+    soundIconOn.style.display = isMuted ? 'none' : '';
+    soundIconOff.style.display = isMuted ? '' : 'none';
+  });
+
+  /* =========================================================
+     MODAL DIALOG LOGIC (WITH closedby="any" FALLBACK)
+     ========================================================= */
+  const dialog = document.getElementById('giftDialog');
+  const modalCard = document.getElementById('modalCard');
+  const modalCloseBtn = document.getElementById('modalCloseBtn');
+  const modalRecipient = document.getElementById('modalRecipient');
+  const modalIcon = document.getElementById('modalIcon');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalSubtitle = document.getElementById('modalSubtitle');
+
+  const amountStage = document.getElementById('amountStage');
+  const amountGrid = document.getElementById('amountGrid');
+  const amtPills = Array.from(amountGrid.querySelectorAll('.amt-pill'));
+  const customAmountInput = document.getElementById('customAmountInput');
+  const blessingInput = document.getElementById('blessingInput');
+  const formError = document.getElementById('formError');
+  const sendUpiBtn = document.getElementById('sendUpiBtn');
+
+  const upiPanel = document.getElementById('upiPanel');
+  const upiSummaryAmt = document.getElementById('upiSummaryAmt');
+  const upiVpaDisplay = document.getElementById('upiVpaDisplay');
+  const copyVpaBtn = document.getElementById('copyVpaBtn');
+  const upiHint = document.getElementById('upiHint');
+  const confirmPaidBtn = document.getElementById('confirmPaidBtn');
+  const reopenUpiLink = document.getElementById('reopenUpiLink');
+  const changeAmtBtn = document.getElementById('changeAmtBtn');
+
+  let activeGift = null;
+  let activeSide = 'combined';
+  let selectedAmount = 2100;
+  let awaitingUpiReturn = false;
+  let combinedFlightFlip = false;
+
+  // Fallback light-dismiss for browsers without native dialog `closedby` (e.g. Safari)
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const isOutside = (e) => {
+      const r = modalCard.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener('pointerdown', (e) => { pressedOutside = isOutside(e); });
+    dialog.addEventListener('pointerup', (e) => {
+      if (pressedOutside && isOutside(e)) dialog.close();
+      pressedOutside = false;
+    });
+  }
+
+  modalCloseBtn.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    awaitingUpiReturn = false;
+    modalCard.classList.remove('folding-out');
+    dialog.returnValue = '';
+  });
+
+  function updateSendButtonLabel() {
+    if (selectedAmount > 0) {
+      sendUpiBtn.textContent = `Send ${formatINR(selectedAmount)} via UPI`;
+    } else {
+      sendUpiBtn.textContent = 'Enter Amount to Send';
+    }
+  }
+
+  function selectPreset(val) {
+    formError.textContent = '';
+    amtPills.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.amt === String(val))));
+    if (val === 'custom') {
+      selectedAmount = Number(customAmountInput.value) || 0;
+      customAmountInput.focus();
+    } else {
+      selectedAmount = Number(val);
+      customAmountInput.value = '';
+    }
+    updateSendButtonLabel();
+  }
+
+  amtPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      SoundFX.unlock();
+      selectPreset(pill.dataset.amt);
+    });
+  });
+
+  customAmountInput.addEventListener('input', () => {
+    formError.textContent = '';
+    const raw = customAmountInput.value.replace(/[^\d]/g, '');
+    const num = parseInt(raw, 10);
+    amtPills.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.amt === 'custom')));
+    selectedAmount = Number.isFinite(num) && num > 0 ? num : 0;
+    updateSendButtonLabel();
+  });
+
+  function openGiftModal(item, side) {
+    SoundFX.unlock();
+    activeGift = item;
+    activeSide = side;
+    awaitingUpiReturn = false;
+
+    const recipientText = side === 'gehena'
+      ? 'For Gehena · Bride'
+      : side === 'adarsh'
+      ? 'For Adarsh · Groom'
+      : 'For Gehena & Adarsh';
+
+    modalRecipient.textContent = recipientText;
+    modalIcon.innerHTML = ICONS[item.icon];
+    modalTitle.textContent = item.title;
+    modalSubtitle.textContent = item.desc;
+
+    // Reset to step 1
+    modalCard.classList.remove('folding-out');
+    amountStage.classList.remove('hidden');
+    upiPanel.classList.remove('active');
+    confirmPaidBtn.classList.remove('pulse-ready');
+    upiHint.classList.remove('returned');
+    upiHint.innerHTML = 'Opening your UPI app&hellip; Once your payment is complete, tap below to seal &amp; send your shagun envelope!';
+    blessingInput.value = '';
+    formError.textContent = '';
+
+    selectPreset(item.defaultAmt || 2100);
+    dialog.showModal();
+  }
+
+  function buildUpiLink(amount) {
+    const target = REGISTRY_CONFIG.upi[activeSide] || REGISTRY_CONFIG.upi.combined;
+    const sender = blessingInput.value.trim();
+    const note = sender
+      ? `Wedding Gift - ${activeGift.title} (${sender})`
+      : `Wedding Gift - ${activeGift.title}`;
+    const params = new URLSearchParams({
+      pa: target.pa,
+      pn: target.pn,
+      am: String(amount),
+      cu: 'INR',
+      tn: note.slice(0, 60)
+    });
+    return { url: `upi://pay?${params.toString()}`, target };
+  }
+
+  sendUpiBtn.addEventListener('click', () => {
+    SoundFX.unlock();
+    const amt = customAmountInput.value.trim()
+      ? Math.floor(Number(customAmountInput.value))
+      : selectedAmount;
+
+    if (!amt || amt < 1 || !Number.isFinite(amt)) {
+      formError.textContent = 'Please choose or enter a valid gift amount.';
+      customAmountInput.focus();
+      return;
+    }
+    if (amt > 500000) {
+      formError.textContent = 'Please enter an amount up to ₹5,00,000.';
+      customAmountInput.focus();
+      return;
+    }
+
+    selectedAmount = amt;
+    const { url, target } = buildUpiLink(selectedAmount);
+
+    // Populate Step 2 panel
+    upiSummaryAmt.textContent = formatINR(selectedAmount);
+    upiVpaDisplay.textContent = target.pa;
+    reopenUpiLink.href = url;
+    copyVpaBtn.textContent = 'Copy';
+
+    amountStage.classList.add('hidden');
+    upiPanel.classList.add('active');
+    awaitingUpiReturn = true;
+
+    // Trigger UPI deep link for mobile UPI apps
+    const link = document.createElement('a');
+    link.href = url;
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  });
+
+  // Highlight confirmation button when user returns from UPI app
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && awaitingUpiReturn && dialog.open) {
+      upiHint.classList.add('returned');
+      upiHint.textContent = 'Welcome back! Tap below once your payment is done to seal & send your envelope.';
+      confirmPaidBtn.classList.add('pulse-ready');
+    }
+  });
+
+  copyVpaBtn.addEventListener('click', async () => {
+    const vpa = upiVpaDisplay.textContent;
+    try {
+      await navigator.clipboard.writeText(vpa);
+      copyVpaBtn.textContent = 'Copied!';
+      setTimeout(() => { copyVpaBtn.textContent = 'Copy'; }, 1600);
+    } catch {
+      copyVpaBtn.textContent = vpa;
+    }
+  });
+
+  changeAmtBtn.addEventListener('click', () => {
+    awaitingUpiReturn = false;
+    upiPanel.classList.remove('active');
+    amountStage.classList.remove('hidden');
+    confirmPaidBtn.classList.remove('pulse-ready');
+  });
+
+  /* =========================================================
+     ENVELOPE FOLD + MONEY INSERT + BOUNCE + CURVED FLIGHT
+     ========================================================= */
+  const envelopeStage = document.getElementById('envelopeStage');
+  const envCarrier = document.getElementById('envCarrier');
+  const moneyBundle = document.getElementById('moneyBundle');
+  const envNoteAmount = document.getElementById('envNoteAmount');
+  const envNoteFrom = document.getElementById('envNoteFrom');
+  const envToLabel = document.getElementById('envToLabel');
+  const envCaption = document.getElementById('envCaption');
+
+  const thankyouOverlay = document.getElementById('thankyouOverlay');
+  const thankyouMeta = document.getElementById('thankyouMeta');
+  const thankyouCloseBtn = document.getElementById('thankyouCloseBtn');
+
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  function spawnSparkle(x, y) {
+    const el = document.createElement('div');
+    el.className = 'sparkle-dot';
+    const isHeart = Math.random() < 0.35;
+    const size = isHeart ? 11 + Math.random() * 6 : 6 + Math.random() * 6;
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+    el.style.width = `${size}px`;
+    el.style.height = `${size}px`;
+
+    if (isHeart) {
+      el.innerHTML = `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="${Math.random() < .5 ? '#e47ea0' : '#d8ae55'}"><path d="M12 21s-7-4.5-9.2-8.5C1.2 9.4 3.4 6 6.8 6c2 0 3.7 1.1 5.2 2.8C13.5 7.1 15.2 6 17.2 6c3.4 0 5.6 3.4 4 6.5C19 16.5 12 21 12 21z"/></svg>`;
+    } else {
+      el.innerHTML = `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="${Math.random() < .65 ? '#e6c46d' : '#f4a6c1'}"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z"/></svg>`;
+    }
+
+    document.body.appendChild(el);
+    const dx = (Math.random() - 0.5) * 44;
+    const dy = (Math.random() - 0.5) * 44 + 14;
+    const anim = el.animate([
+      { transform: 'translate(-50%,-50%) scale(0.4) rotate(0deg)', opacity: 1 },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.1) rotate(${(Math.random()-.5)*140}deg)`, opacity: 0 }
+    ], { duration: 680 + Math.random() * 320, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
+    anim.onfinish = () => el.remove();
+  }
+
+  function flyEnvelopeAlongCurve(direction) {
+    // direction: 'left' -> arcs to top-left; 'right' -> arcs to top-right
+    return new Promise((resolve) => {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const dirSign = direction === 'left' ? -1 : 1;
+
+      // Cubic Bezier control points relative to viewport center (0,0)
+      const p0 = { x: dirSign * 6, y: -14 };
+      // Sweep slightly opposite/outward first for a lush S/arc curve, then soar to top corner!
+      const p1 = { x: dirSign * Math.min(vw * 0.44, 210), y: -vh * 0.06 };
+      const p2 = { x: dirSign * Math.min(vw * 0.16, 85),  y: -vh * 0.46 };
+      const p3 = { x: dirSign * (vw * 0.62 + 110),        y: -(vh * 0.66 + 110) };
+
+      const duration = 920;
+      const start = performance.now();
+      let lastSparkle = 0;
+
+      // Clear CSS animation so JS transform owns the exact curve
+      envCarrier.style.transition = 'none';
+      envCarrier.classList.remove('bounce-left', 'bounce-right');
+
+      SoundFX.swoosh();
+
+      function cubic(a, b, c, d, t) {
+        const u = 1 - t;
+        return u*u*u*a + 3*u*u*t*b + 3*u*t*t*c + t*t*t*d;
+      }
+      function cubicDeriv(a, b, c, d, t) {
+        const u = 1 - t;
+        return 3*u*u*(b - a) + 6*u*t*(c - b) + 3*t*t*(d - c);
+      }
+
+      function step(now) {
+        const rawT = Math.min(1, (now - start) / duration);
+        // Smooth ease-in-out-cubic acceleration out of the bounce
+        const t = rawT < 0.5
+          ? 2 * rawT * rawT
+          : 1 - Math.pow(-2 * rawT + 2, 2) / 2;
+
+        const x = cubic(p0.x, p1.x, p2.x, p3.x, t);
+        const y = cubic(p0.y, p1.y, p2.y, p3.y, t);
+
+        const vx = cubicDeriv(p0.x, p1.x, p2.x, p3.x, t);
+        const vy = cubicDeriv(p0.y, p1.y, p2.y, p3.y, t);
+        // Smoothly blend from bounce exit tilt into velocity banking angle
+        const startTilt = dirSign * 10;
+        const flightTilt = Math.max(-36, Math.min(36, (Math.atan2(vy, vx) * 180 / Math.PI + (dirSign > 0 ? 0 : 180)) * 0.42));
+        const blend = Math.min(1, rawT * 4);
+        const angleDeg = startTilt * (1 - blend) + flightTilt * blend;
+
+        const scale = 1 - t * 0.62;
+        const opacity = rawT > 0.78 ? Math.max(0, 1 - (rawT - 0.78) / 0.22) : 1;
+
+        envCarrier.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${angleDeg.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+        envCarrier.style.opacity = String(opacity);
+
+        if (now - lastSparkle > 42 && rawT < 0.85) {
+          lastSparkle = now;
+          spawnSparkle(vw / 2 + x, vh / 2 + y);
+        }
+
+        if (rawT < 1) {
+          requestAnimationFrame(step);
+        } else {
+          resolve();
+        }
+      }
+
+      requestAnimationFrame(step);
+    });
+  }
+
+  async function playEnvelopeSequence() {
+    SoundFX.unlock();
+    awaitingUpiReturn = false;
+
+    // Record the gift in the SQL database ONLY now that the guest confirmed payment is done!
+    const targetUpi = REGISTRY_CONFIG.upi[activeSide] || REGISTRY_CONFIG.upi.combined;
+    fetch('/api/registry/confirm', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        giftId: activeGift.id,
+        giftTitle: activeGift.title,
+        recipient: activeSide,
+        amountInr: selectedAmount,
+        senderName: blessingInput.value.trim(),
+        upiVpa: targetUpi.pa
+      })
+    }).catch(() => {});
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const recipientShort = activeSide === 'gehena'
+      ? 'FOR GEHENA'
+      : activeSide === 'adarsh'
+      ? 'FOR ADARSH'
+      : 'FOR GEHENA & ADARSH';
+
+    const senderLabel = blessingInput.value.trim() || 'With Love & Blessings';
+
+    envNoteAmount.textContent = formatINR(selectedAmount);
+    envNoteFrom.textContent = senderLabel;
+    envToLabel.textContent = recipientShort;
+
+    // Choose curved launch corner: Gehena -> top-left, Adarsh -> top-right, Combined -> alternate
+    let launchDir = 'right';
+    if (activeSide === 'gehena') launchDir = 'left';
+    else if (activeSide === 'adarsh') launchDir = 'right';
+    else {
+      combinedFlightFlip = !combinedFlightFlip;
+      launchDir = combinedFlightFlip ? 'right' : 'left';
+    }
+
+    if (reducedMotion) {
+      dialog.close();
+      SoundFX.sealChime();
+      showThankYou();
+      return;
+    }
+
+    // 1. Fold the modal card away and reveal the unfolding envelope in place
+    modalCard.classList.add('folding-out');
+    SoundFX.paperFold();
+    await wait(260);
+    dialog.close();
+
+    // Reset envelope state cleanly
+    envCarrier.style.transition = '';
+    envCarrier.style.transform = '';
+    envCarrier.style.opacity = '';
+    envCarrier.className = 'env-carrier';
+    moneyBundle.className = 'money-bundle';
+    envelopeStage.className = 'envelope-stage active';
+    envCaption.textContent = 'FOLDING INTO A SHAGUN ENVELOPE…';
+    envCaption.classList.add('show');
+
+    // Force layout flush so CSS transitions trigger reliably
+    void envCarrier.offsetWidth;
+
+    // Step A: Show envelope & fold side/bottom flaps in 3D
+    envCarrier.classList.add('visible');
+    await wait(140);
+    envCarrier.classList.add('folded-sides');
+    SoundFX.paperFold();
+    await wait(520);
+
+    // Step B: Present the crisp money notes & slide them INTO the envelope
+    envCaption.textContent = `TUCKING IN ${formatINR(selectedAmount)}…`;
+    moneyBundle.classList.add('show');
+    await wait(380);
+    SoundFX.paperFold();
+    moneyBundle.classList.add('insert');
+    await wait(760);
+
+    // Step C: Close top flap & stamp the gold A&G wax seal
+    envCaption.textContent = 'SEALING WITH LOVE…';
+    envCarrier.classList.add('sealed');
+    await wait(460);
+    envCarrier.classList.add('wax-stamped');
+    SoundFX.sealChime();
+
+    // Small celebration sparkle burst on the wax seal
+    const rect = envCarrier.getBoundingClientRect();
+    for (let i = 0; i < 8; i++) {
+      spawnSparkle(rect.left + rect.width / 2, rect.top + 94);
+    }
+    await wait(520);
+
+    // Step D: Anticipation bounce before takeoff
+    envCaption.textContent = 'SENDING YOUR BLESSINGS!';
+    SoundFX.bouncePop();
+    envCarrier.classList.add(launchDir === 'left' ? 'bounce-left' : 'bounce-right');
+    await wait(450);
+
+    // Step E: Curved arc launch to top-left or top-right with swoosh sound
+    envCaption.classList.remove('show');
+    envelopeStage.classList.add('launching');
+    await flyEnvelopeAlongCurve(launchDir);
+
+    // Clean up stage & show thank you card
+    envelopeStage.className = 'envelope-stage';
+    envCarrier.className = 'env-carrier';
+    envCarrier.style.transform = '';
+    envCarrier.style.opacity = '';
+    envCarrier.style.transition = '';
+
+    showThankYou();
+  }
+
+  function showThankYou() {
+    thankyouMeta.textContent = `${formatINR(selectedAmount)} · ${activeGift.title}`;
+    thankyouOverlay.classList.add('show');
+    thankyouCloseBtn.focus();
+  }
+
+  confirmPaidBtn.addEventListener('click', playEnvelopeSequence);
+
+  thankyouCloseBtn.addEventListener('click', () => {
+    thankyouOverlay.classList.remove('show');
+  });
+  thankyouOverlay.addEventListener('click', (e) => {
+    if (e.target === thankyouOverlay) thankyouOverlay.classList.remove('show');
+  });
+})();
+</script>
+</body>
+</html>

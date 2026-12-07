@@ -1273,6 +1273,18 @@ footer .tag{font-family:var(--font-caps);letter-spacing:.3em;font-size:12px;colo
 
   </div><!-- /.journey-wrap -->
 
+  <!-- WEDDING REGISTRY -->
+  <section id="registry-cta" style="background:linear-gradient(180deg,#fff,#fff4f8 50%,#fff);padding:46px 24px">
+    <div class="reveal" style="max-width:390px;margin:0 auto;padding:26px 20px;border-radius:24px;background:linear-gradient(135deg,#fff 0%,#fff2f6 55%,#fff9ec 100%);border:1.5px solid rgba(195,154,75,.55);box-shadow:0 12px 30px rgba(180,71,108,.1)">
+      <p class="eyebrow">Blessings &amp; Shagun</p>
+      <h2>Wedding Registry</h2>
+      <p class="lead" style="font-size:17px">Your presence is our greatest gift. If you'd like to send a wish or shagun, visit our registry.</p>
+      <div class="btn-row">
+        <a class="btn" id="registryLinkBtn" href="registry.html" style="background:linear-gradient(135deg,#d05d84,#b4476c 55%,#b98932);box-shadow:0 8px 22px rgba(180,71,108,.28)">Open Wedding Registry &rarr;</a>
+      </div>
+    </div>
+  </section>
+
   <!-- COUNTDOWN -->
   <section id="countdown" style="background:linear-gradient(180deg,#fff,var(--blush-soft) 50%,#fff)">
     <div class="reveal">
@@ -1952,14 +1964,41 @@ document.getElementById("calBtn").addEventListener("click", ()=>{
 });
 
 /* =========================================================
-   RSVP
+   RSVP + REGISTRY LINK WIRING
    ========================================================= */
-document.getElementById("rsvpForm").addEventListener("submit", e=>{
+(function wireRegistryLink(){
+  const ctx = window.__INVITE_CTX__ || {};
+  const regBtn = document.getElementById("registryLinkBtn");
+  if (regBtn && ctx.registryUrl) {
+    regBtn.href = ctx.registryUrl;
+  }
+})();
+
+document.getElementById("rsvpForm").addEventListener("submit", async e=>{
   e.preventDefault();
   const f = e.target;
   const name = f.name.value.trim();
   if (!name){ f.name.focus(); f.name.style.borderColor = "#c9557c"; return; }
   const events = [...f.querySelectorAll("input[name=events]:checked")].map(x=>x.value).join(", ");
+  const submitBtn = f.querySelector("button[type=submit]");
+  if (submitBtn){ submitBtn.disabled = true; submitBtn.textContent = "Saving RSVP…"; }
+
+  try {
+    await fetch("/api/rsvp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name,
+        phone: f.phone.value.trim(),
+        attending: f.attending.value,
+        guests: f.guests.value,
+        events: events || "All Events",
+        message: f.message.value.trim(),
+        inviteType: "all"
+      })
+    });
+  } catch (_) {}
+
   const msg =
 `RSVP — ${CONFIG.groom} & ${CONFIG.bride}'s Wedding
 Name: ${name}

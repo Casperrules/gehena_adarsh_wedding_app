@@ -1,0 +1,28 @@
+{
+  "name": "wedding-backend",
+  "version": "2.0.0",
+  "private": true,
+  "main": "dist/server.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "tsc --watch & node --watch dist/server.js",
+    "print-links": "node -e \"require('dotenv').config({path:'../.env'}); const { getHashedRoutes } = require('./dist/security'); console.log(getHashedRoutes());\""
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.8",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.13.0",
+    "typescript": "^5.7.3"
+  }
+}

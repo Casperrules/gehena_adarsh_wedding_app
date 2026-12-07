@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff4f7" />
+  <title>Adarsh &amp; Gehena — Wedding Invitation</title>
+  <script>
+    // Defense-in-depth: if a guest previously opened a frozen invite and later cleared cookies & visited "/",
+    // immediately bounce them back to their frozen invite URL unless an explicit admin key query param is passed.
+    (function () {
+      try {
+        var p = window.location.pathname;
+        var q = new URLSearchParams(window.location.search);
+        if ((p === '/' || p === '') && !q.has('key') && !q.has('admin')) {
+          var frozen = localStorage.getItem('wedding_frozen_invite');
+          if (frozen && frozen.indexOf('/v/') === 0) {
+            window.location.replace(frozen);
+          }
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

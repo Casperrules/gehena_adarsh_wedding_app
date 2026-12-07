@@ -1,0 +1,14 @@
+{
+  "name": "adarsh-gehena-wedding-platform",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Full-stack React + TypeScript frontend & Express + TypeScript + SQLite backend for Adarsh & Gehena's wedding invites, reception invite, registry, and admin dashboard.",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "start": "npm --prefix backend start",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "print-links": "npm --prefix backend run print-links"
+  }
+}
