@@ -1,5 +1,5 @@
-export type Scope = 'all' | 'reception' | 'registry' | 'admin';
-export type RouteKey = 'all' | 'reception' | 'registry';
+export type RouteKey = 'all' | 'groom' | 'reception' | 'reception_rewa' | 'registry';
+export type Scope = RouteKey | 'admin';
 export type GiftRecipient = 'gehena' | 'adarsh' | 'combined';
 
 export interface SessionPayload {
@@ -55,7 +55,9 @@ export interface DashboardSummary {
   declinedResponses: number;
   totalAttendingGuests: number;
   allEventsCount: number;
+  groomEventsCount: number;
   receptionCount: number;
+  receptionRewaCount: number;
   totalGifts: number;
   totalAmountInr: number;
   gehenaAmountInr: number;

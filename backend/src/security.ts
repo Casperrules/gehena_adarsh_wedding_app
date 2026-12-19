@@ -2,7 +2,14 @@ import crypto from 'node:crypto';
 import type { HashedRoutes, RouteKey, Scope, SessionPayload } from './types';
 
 export const COOKIE_NAME = 'inv_scope';
-const VALID_SCOPES = new Set<Scope>(['all', 'reception', 'registry', 'admin']);
+const VALID_SCOPES = new Set<Scope>([
+  'all',
+  'groom',
+  'reception',
+  'reception_rewa',
+  'registry',
+  'admin'
+]);
 
 function getSecret(envName: string, fallbackLabel: string): string {
   const val = process.env[envName];
@@ -24,19 +31,26 @@ function makeRouteHash(routeLabel: string): string {
 }
 
 export function getHashedRoutes(): HashedRoutes {
+  // Keep original 3 hashes deterministic & unchanged so already-shared links never break
   const allHash = makeRouteHash('all-events-invite');
+  const groomHash = makeRouteHash('groom-all-events-invite');
   const receptionHash = makeRouteHash('reception-only-invite');
+  const receptionRewaHash = makeRouteHash('rewa-reception-only-invite');
   const registryHash = makeRouteHash('wedding-registry');
 
   return {
     hashes: {
       all: allHash,
+      groom: groomHash,
       reception: receptionHash,
+      reception_rewa: receptionRewaHash,
       registry: registryHash
     },
     paths: {
       all: `/v/${allHash}`,
+      groom: `/v/${groomHash}`,
       reception: `/v/${receptionHash}`,
+      reception_rewa: `/v/${receptionRewaHash}`,
       registry: `/v/${registryHash}`
     }
   };
@@ -107,18 +121,15 @@ export function verifyAdminKey(candidate: unknown): boolean {
 
 export function isRouteAllowedForScope(scope: Scope, routeKey: RouteKey): boolean {
   if (scope === 'admin') return true;
-  if (scope === 'all') return routeKey === 'all' || routeKey === 'registry';
-  if (scope === 'reception') return routeKey === 'reception' || routeKey === 'registry';
   if (scope === 'registry') return routeKey === 'registry';
-  return false;
+  // Every invite guest can ONLY access their own frozen invite + the common registry
+  return routeKey === scope || routeKey === 'registry';
 }
 
 export function getHomePathForScope(scope: Scope): string {
   const { paths } = getHashedRoutes();
   if (scope === 'admin') return '/';
-  if (scope === 'all') return paths.all;
-  if (scope === 'reception') return paths.reception;
-  return paths.registry;
+  return paths[scope];
 }
 
 export function hashIp(ip: string | undefined): string {

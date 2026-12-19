@@ -88,7 +88,9 @@ const stmts = {
       SUM(CASE WHEN attending LIKE '%decline%' THEN 1 ELSE 0 END) AS declined_responses,
       COALESCE(SUM(CASE WHEN attending LIKE '%accept%' THEN guest_count ELSE 0 END), 0) AS total_attending_guests,
       SUM(CASE WHEN invite_type = 'all' THEN 1 ELSE 0 END) AS all_events_count,
-      SUM(CASE WHEN invite_type = 'reception' THEN 1 ELSE 0 END) AS reception_count
+      SUM(CASE WHEN invite_type = 'groom' THEN 1 ELSE 0 END) AS groom_events_count,
+      SUM(CASE WHEN invite_type = 'reception' THEN 1 ELSE 0 END) AS reception_count,
+      SUM(CASE WHEN invite_type = 'reception_rewa' THEN 1 ELSE 0 END) AS reception_rewa_count
     FROM rsvps
   `),
   giftStats: db.prepare(`
@@ -166,7 +168,9 @@ export function getDashboardData(): DashboardData {
       declinedResponses: Number(rsvpSummary.declined_responses || 0),
       totalAttendingGuests: Number(rsvpSummary.total_attending_guests || 0),
       allEventsCount: Number(rsvpSummary.all_events_count || 0),
+      groomEventsCount: Number(rsvpSummary.groom_events_count || 0),
       receptionCount: Number(rsvpSummary.reception_count || 0),
+      receptionRewaCount: Number(rsvpSummary.reception_rewa_count || 0),
       totalGifts: Number(giftSummary.total_gifts || 0),
       totalAmountInr: Number(giftSummary.total_amount_inr || 0),
       gehenaAmountInr: Number(giftSummary.gehena_amount_inr || 0),

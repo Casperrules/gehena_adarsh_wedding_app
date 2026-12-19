@@ -6,9 +6,10 @@ frontend/dist/
 .env
 .env.*
 .env.example
-data/
+/data/
 *.db
 *.db-shm
 *.db-wal
+*.tsbuildinfo
 .DS_Store
 npm-debug.log*

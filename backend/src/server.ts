@@ -221,14 +221,7 @@ app.get('/api/session', (req, res) => {
 
   // Admin session: full access to dashboard and all hashed routes
   if (session.scope === 'admin') {
-    const view =
-      requestedRouteKey === 'all'
-        ? 'all'
-        : requestedRouteKey === 'reception'
-        ? 'reception'
-        : requestedRouteKey === 'registry'
-        ? 'registry'
-        : 'dashboard';
+    const view = requestedRouteKey ?? 'dashboard';
 
     res.json({
       scope: 'admin',
@@ -244,7 +237,7 @@ app.get('/api/session', (req, res) => {
     return;
   }
 
-  // Guest session ('all' | 'reception' | 'registry'):
+  // Guest session ('all' | 'groom' | 'reception' | 'reception_rewa' | 'registry'):
   const homePath = getHomePathForScope(session.scope);
 
   // If guest tries to open `/`, or an unauthorized hash, or unknown path -> hard redirect back!
@@ -273,30 +266,22 @@ app.get('/api/session', (req, res) => {
     return;
   }
 
-  // Reception guest (`scope === 'reception'`): can ONLY view reception and registry (back -> reception)
-  if (session.scope === 'reception') {
-    res.json({
-      scope: 'reception',
-      view: requestedRouteKey, // 'reception' | 'registry'
-      redirectTo: null,
-      homePath: paths.reception,
-      registryUrl: paths.registry,
-      backUrl: paths.reception,
-      backLabel: 'Reception Invite',
-      upi: getUpiConfig()
-    });
-    return;
-  }
+  const backLabels: Record<Exclude<RouteKey, 'registry'>, string> = {
+    all: 'Wedding Invite',
+    groom: 'विवाह निमंत्रण · Wedding Invite',
+    reception: 'Bengaluru Reception',
+    reception_rewa: 'रीवा स्वागत समारोह · Reception'
+  };
 
-  // All-events guest (`scope === 'all'`): can ONLY view all-events and registry (back -> all-events)
+  // Locked invite guest: can ONLY view their own invite and the common registry (back -> their own invite)
   res.json({
-    scope: 'all',
-    view: requestedRouteKey, // 'all' | 'registry'
+    scope: session.scope,
+    view: requestedRouteKey,
     redirectTo: null,
-    homePath: paths.all,
+    homePath,
     registryUrl: paths.registry,
-    backUrl: paths.all,
-    backLabel: 'Wedding Invite',
+    backUrl: homePath,
+    backLabel: backLabels[session.scope],
     upi: getUpiConfig()
   });
 });
@@ -329,12 +314,26 @@ app.post('/api/rsvp', writeLimiter, (req, res) => {
   }
 
   // Server authoritatively enforces inviteType from guest's frozen cookie
+  const ALLOWED_RSVP_TYPES = new Set(['all', 'groom', 'reception', 'reception_rewa']);
+  const requestedType = typeof body.inviteType === 'string' ? body.inviteType : 'all';
   const inviteType =
     session.scope === 'admin'
-      ? body.inviteType === 'reception'
-        ? 'reception'
+      ? ALLOWED_RSVP_TYPES.has(requestedType)
+        ? requestedType
         : 'all'
       : session.scope;
+
+  const defaultEventLabel =
+    inviteType === 'reception'
+      ? 'Bengaluru Reception (9 Feb · 7:00–10:00 PM)'
+      : inviteType === 'reception_rewa'
+      ? 'Rewa Reception (13 Feb · 12:00–4:00 PM)'
+      : events || 'All Events';
+
+  const finalEvents =
+    inviteType === 'reception' || inviteType === 'reception_rewa'
+      ? defaultEventLabel
+      : events || 'All Events';
 
   const created = db.insertRsvp({
     name,
@@ -342,13 +341,24 @@ app.post('/api/rsvp', writeLimiter, (req, res) => {
     attending,
     guestCount: parsedCount,
     guestCountLabel: guestLabel || String(parsedCount),
-    events: inviteType === 'reception' ? 'Wedding Reception & Dinner' : events || 'All Events',
+    events: finalEvents,
     message,
     inviteType,
     ipHash: hashIp(req.ip)
   });
 
-  res.status(201).json({ ok: true, id: created.id });
+  res.status(201).json({
+    ok: true,
+    id: created.id,
+    rsvp: {
+      id: created.id,
+      name,
+      attending,
+      guests: guestLabel || String(parsedCount),
+      events: finalEvents,
+      inviteType
+    }
+  });
 });
 
 app.post('/api/registry/confirm', writeLimiter, (req, res) => {
@@ -524,10 +534,12 @@ app.use((req, res) => {
 app.listen(PORT, '0.0.0.0', () => {
   const { paths } = getHashedRoutes();
   const base = (process.env.BASE_URL || `http://localhost:${PORT}`).replace(/\/+$/, '');
-  console.log(`\n✨ Adarsh & Gehena Wedding Backend API running on port ${PORT}`);
-  console.log(`   SQLite DB:   ${db.DB_PATH}`);
-  console.log(`   Admin Gate:  ${base}/`);
-  console.log(`   All Events:  ${base}${paths.all}`);
-  console.log(`   Reception:   ${base}${paths.reception}`);
-  console.log(`   Registry:    ${base}${paths.registry}\n`);
+  console.log(`\n✨ Gehena & Adarsh Wedding Backend API running on port ${PORT}`);
+  console.log(`   SQLite DB:           ${db.DB_PATH}`);
+  console.log(`   Admin Gate:          ${base}/`);
+  console.log(`   Bride All-Events:    ${base}${paths.all}`);
+  console.log(`   Groom All-Events:    ${base}${paths.groom}`);
+  console.log(`   BLR Reception Only:  ${base}${paths.reception}`);
+  console.log(`   Rewa Reception Only: ${base}${paths.reception_rewa}`);
+  console.log(`   Common Registry:     ${base}${paths.registry}\n`);
 });

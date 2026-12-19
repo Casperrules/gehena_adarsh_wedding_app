@@ -10,9 +10,11 @@ export const AdminBar: React.FC<AdminBarProps> = ({ session, onNavigate }) => {
   if (session.scope !== 'admin' || !session.adminRoutes) return null;
 
   const items = [
-    { label: 'Dashboard', path: '/', active: session.view === 'dashboard' },
-    { label: 'All Events', path: session.adminRoutes.all, active: session.view === 'all' },
-    { label: 'Reception', path: session.adminRoutes.reception, active: session.view === 'reception' },
+    { label: 'Hub', path: '/', active: session.view === 'dashboard' },
+    { label: 'Bride Full', path: session.adminRoutes.all, active: session.view === 'all' },
+    { label: 'Groom Full', path: session.adminRoutes.groom, active: session.view === 'groom' },
+    { label: 'BLR Recp', path: session.adminRoutes.reception, active: session.view === 'reception' },
+    { label: 'Rewa Recp', path: session.adminRoutes.reception_rewa, active: session.view === 'reception_rewa' },
     { label: 'Registry', path: session.adminRoutes.registry, active: session.view === 'registry' }
   ];
 

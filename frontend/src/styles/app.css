@@ -715,8 +715,8 @@ dialog[open]{display:flex;align-items:center;justify-content:center}
 .venue-card{margin-top:18px;padding:24px 18px;border-radius:24px;background:linear-gradient(180deg,var(--blush-soft),#fff);border:1px solid rgba(195,154,75,.35)}
 .venue-card h3{font-family:var(--font-caps);font-weight:600;letter-spacing:.12em;font-size:17px}
 .venue-card p{color:var(--ink-soft);margin-top:5px}
-.map-box{margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid rgba(195,154,75,.3);aspect-ratio:4/3;background:#eef3ec}
-.map-box iframe{width:100%;height:100%;border:0}
+.map-box{width:100%;display:block;margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid rgba(195,154,75,.3);aspect-ratio:4/3;background:#eef3ec}
+.map-box iframe{display:block;width:100%;height:100%;border:0}
 
 .rsvp-section{background:linear-gradient(180deg,#fff,var(--blush-soft))}
 .rsvp-form{text-align:left;max-width:390px;margin:20px auto 0;padding:24px 20px;border-radius:24px;background:#fff;border:1px solid rgba(195,154,75,.4);box-shadow:0 12px 30px rgba(180,100,120,.1)}
@@ -737,6 +737,2059 @@ fieldset{border:0}
 .inv-footer .script{font-family:var(--font-caps);font-weight:600;letter-spacing:.08em;font-size:clamp(19px,5.6vw,25px);color:var(--lotus-deep);margin-bottom:4px}
 .inv-footer p{color:var(--ink-soft)}
 .inv-footer .tag{font-family:var(--font-caps);letter-spacing:.3em;font-size:12px;color:var(--leaf);margin-top:10px}
+
+/* ==========================================================================
+   CAT-SCRATCH FESTIVE CURTAIN OPENING (3 CATS PEEK -> POUNCE -> SCRATCH -> EXPLODE!)
+   ========================================================================== */
+.confetti-burst-canvas{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  pointer-events:none;
+  z-index:260;
+}
+
+.cat-curtain{
+  position:fixed;
+  inset:0;
+  z-index:220;
+  max-width:var(--page-max);
+  margin:0 auto;
+  overflow:hidden;
+  touch-action:manipulation;
+  cursor:pointer;
+  background:#142b1d;
+}
+.cat-curtain.parting{
+  background:transparent;
+  pointer-events:none;
+}
+.cat-curtain.shaking{
+  animation:curtainShake .2s ease-in-out infinite;
+}
+@keyframes curtainShake{
+  0%{transform:translate(0,0)}
+  25%{transform:translate(-4.5px,3px)}
+  50%{transform:translate(4.5px,-2.5px)}
+  75%{transform:translate(-3px,-2px)}
+  100%{transform:translate(0,0)}
+}
+
+/* 4-Frame Illustrated Cat-Scratch Animation Stage */
+.curtain-movie-stage{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  background:#142b1d;
+}
+.movie-frame{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center center;
+  opacity:0;
+  transition:opacity .09s ease-out, transform .34s cubic-bezier(.22,.9,.3,1);
+  will-change:opacity, transform;
+  pointer-events:none;
+  user-select:none;
+}
+.movie-frame.active{
+  opacity:1;
+}
+
+/* Subtle life-like breathing on idle peek frame */
+.cat-curtain.stage-peek .movie-frame.active{
+  animation:idleLeafBreathe 4.2s ease-in-out infinite alternate;
+}
+@keyframes idleLeafBreathe{
+  from{transform:scale(1)}
+  to{transform:scale(1.028)}
+}
+
+/* Punchy comic zoom pops as the cats pounce, scratch, and rip! */
+.cat-curtain.stage-pounce .movie-frame.active{transform:scale(1.035)}
+.cat-curtain.stage-scratch1 .movie-frame.active{transform:scale(1.06) rotate(-.5deg)}
+.cat-curtain.stage-recoil .movie-frame.active{transform:scale(1.03) rotate(.4deg)}
+.cat-curtain.stage-scratch2 .movie-frame.active{transform:scale(1.075) rotate(.6deg)}
+.cat-curtain.stage-rip .movie-frame.active{transform:scale(1.09)}
+
+.movie-vignette{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(circle at 50% 48%, rgba(12,34,18,.12) 0%, rgba(8,22,12,.38) 100%);
+  transition:opacity .3s ease;
+}
+.cat-curtain:not(.stage-peek) .movie-vignette{opacity:.15}
+
+/* Finale Split: Frame 4 splits cleanly down the center so the cats pull the torn leaves open! */
+.ripped-leaf-half{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  will-change:transform, opacity;
+  pointer-events:none;
+}
+.ripped-leaf-half img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center center;
+  display:block;
+}
+.ripped-leaf-half.left{
+  clip-path:inset(0 50% 0 0);
+  animation:pullLeafLeft 1.05s cubic-bezier(.68,.02,.2,1) forwards;
+}
+.ripped-leaf-half.right{
+  clip-path:inset(0 0 0 50%);
+  animation:pullLeafRight 1.05s cubic-bezier(.68,.02,.2,1) forwards;
+}
+@keyframes pullLeafLeft{
+  0%{transform:translateX(0) rotate(0deg) scale(1.09);opacity:1}
+  100%{transform:translateX(-118%) rotate(-8deg) scale(1.12);opacity:0}
+}
+@keyframes pullLeafRight{
+  0%{transform:translateX(0) rotate(0deg) scale(1.09);opacity:1}
+  100%{transform:translateX(118%) rotate(8deg) scale(1.12);opacity:0}
+}
+
+.cat-curtain-header{
+  position:absolute;
+  top:calc(env(safe-area-inset-top) + 4.8vh);
+  left:0;right:0;
+  text-align:center;
+  z-index:5;
+  color:#fff;
+  text-shadow:0 3px 16px rgba(0,0,0,.68);
+  transition:opacity .28s ease, transform .3s ease;
+  pointer-events:none;
+}
+.cat-curtain-header small{
+  display:block;
+  font-family:var(--font-caps);
+  font-size:11px;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  color:#f5e1a8;
+  margin-bottom:5px;
+}
+.cat-curtain-header span{
+  font-family:var(--font-caps);
+  font-weight:700;
+  font-size:clamp(22px,6.5vw,30px);
+  letter-spacing:.1em;
+}
+.cat-curtain:not(.stage-peek) .cat-curtain-header{
+  opacity:0;
+  transform:translateY(-14px) scale(.96);
+}
+
+.cat-seal-wrap{
+  position:absolute;
+  inset:0;
+  z-index:6;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  transition:opacity .24s ease, transform .3s var(--ease-spring);
+}
+.cat-curtain:not(.stage-peek) .cat-seal-wrap{
+  opacity:0;
+  transform:scale(1.35);
+  pointer-events:none;
+}
+.cat-seal.banana-seal{
+  width:112px;height:112px;border-radius:50%;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 32% 28%, #f7e6b7 0%, #d9b563 45%, #b18634 85%, #8a6421 100%);
+  border:2.5px solid rgba(255,248,225,.9);
+  box-shadow:0 12px 36px rgba(0,0,0,.55), 0 0 0 8px rgba(217,181,99,.24);
+  animation:sealPulse 2s ease-in-out infinite;
+}
+.cat-seal-initials{
+  font-family:var(--font-script);
+  font-size:40px;
+  color:#4c2d10;
+  text-shadow:0 1px 0 rgba(255,255,255,.55);
+}
+.cat-seal-cta.banana-cta{
+  font-family:var(--font-caps);
+  font-weight:700;
+  font-size:11px;
+  letter-spacing:.22em;
+  color:#fff8e6;
+  padding:9px 20px;
+  border-radius:999px;
+  background:rgba(16,42,26,.86);
+  border:1.5px solid rgba(242,213,138,.82);
+  box-shadow:0 8px 22px rgba(0,0,0,.42);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+}
+
+.explode-flash.pastel-flash{
+  position:absolute;
+  inset:0;
+  z-index:12;
+  pointer-events:none;
+  background:radial-gradient(circle at 50% 48%, #ffffff 0%, #fff4dc 38%, #f8c8d8 74%, transparent 100%);
+  animation:flashBurst .75s ease-out forwards;
+}
+@keyframes flashBurst{
+  0%{opacity:0;transform:scale(.25)}
+  30%{opacity:.88;transform:scale(1.12)}
+  100%{opacity:0;transform:scale(1.85)}
+}
+
+/* ==========================================================================
+   EXPLOSIVE BRIGHT-COLOR PEPPY OPENING HERO (BABY FACES + ARROWS)
+   ========================================================================== */
+.peppy-hero{
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:52px 12px 36px;
+  background:
+    radial-gradient(circle at 50% 42%, #fff3a1 0%, #ffd000 32%, #ff7f11 66%, #ff2e88 100%);
+  color:#fff;
+  isolation:isolate;
+}
+.peppy-sunburst{
+  position:absolute;
+  left:50%;
+  top:42%;
+  width:760px;
+  height:760px;
+  margin-left:-380px;
+  margin-top:-380px;
+  z-index:-1;
+  opacity:.34;
+  background:repeating-conic-gradient(
+    from 0deg,
+    rgba(255,255,255,.55) 0deg 12deg,
+    transparent 12deg 24deg
+  );
+  animation:spinSunburst 26s linear infinite;
+}
+@keyframes spinSunburst{to{transform:rotate(360deg)}}
+
+.peppy-bunting{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:56px;
+  pointer-events:none;
+  filter:drop-shadow(0 4px 6px rgba(120,20,50,.22));
+}
+
+.peppy-top-badge{
+  display:inline-block;
+  font-family:var(--font-caps);
+  font-weight:700;
+  font-size:10.5px;
+  letter-spacing:.22em;
+  color:#8f0a4b;
+  background:#fff;
+  padding:6px 15px;
+  border-radius:999px;
+  border:2px solid #ffd000;
+  box-shadow:0 6px 18px rgba(120,10,55,.24);
+  margin-bottom:16px;
+}
+
+.peppy-duo-stage{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  align-items:end;
+  max-width:440px;
+  margin:4px auto 12px;
+}
+
+.peppy-person{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.peppy-hero.popped .groom-side{animation:popSideLeft .65s var(--ease-spring) both}
+.peppy-hero.popped .bride-side{animation:popSideRight .65s var(--ease-spring) .12s both}
+@keyframes popSideLeft{
+  from{opacity:0;transform:translateX(-34px) scale(.75) rotate(-8deg)}
+  to{opacity:1;transform:none}
+}
+@keyframes popSideRight{
+  from{opacity:0;transform:translateX(34px) scale(.75) rotate(8deg)}
+  to{opacity:1;transform:none}
+}
+
+.peppy-callout{
+  position:relative;
+  padding:7px 11px;
+  border-radius:16px;
+  font-family:var(--font-caps);
+  font-weight:700;
+  font-size:clamp(10.5px, 3vw, 12.5px);
+  letter-spacing:.05em;
+  line-height:1.25;
+  color:#fff;
+  border:2.5px solid #fff;
+  box-shadow:0 8px 18px rgba(80,10,45,.28);
+  z-index:4;
+}
+.groom-callout{
+  background:linear-gradient(135deg, #0ea5e9, #1d4ed8);
+  transform:rotate(-5deg);
+}
+.bride-callout{
+  background:linear-gradient(135deg, #ff2e88, #d9046c);
+  transform:rotate(5deg);
+}
+
+.cute-arrow{
+  position:relative;
+  display:block;
+  width:92px;
+  height:54px;
+  margin:2px 0 10px;
+  filter:drop-shadow(0 4px 8px rgba(70,10,35,.32));
+  z-index:8;
+}
+.arrow-groom{animation:arrowBob 1.5s ease-in-out infinite}
+.arrow-bride{animation:arrowBob 1.5s ease-in-out .3s infinite}
+@keyframes arrowBob{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(5px)}
+}
+
+.hero-doodle{
+  position:absolute;
+  width:28px;
+  height:28px;
+  pointer-events:none;
+  z-index:2;
+  opacity:.92;
+}
+.d-star-l{top:88px;left:14px;animation:doodleFloat 3.2s ease-in-out infinite}
+.d-heart-r{top:96px;right:16px;animation:doodleFloat 3.6s ease-in-out .5s infinite}
+@keyframes doodleFloat{
+  0%,100%{transform:translateY(0) rotate(-8deg)}
+  50%{transform:translateY(-8px) rotate(10deg)}
+}
+
+.peppy-weds-burst{
+  position:absolute;
+  left:50%;
+  top:56%;
+  transform:translate(-50%,-50%);
+  width:68px;
+  height:68px;
+  border-radius:50%;
+  z-index:9;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle at 35% 30%, #fffbe0, #ffd000 55%, #ff7f11 100%);
+  border:3px solid #fff;
+  box-shadow:0 8px 24px rgba(120,10,50,.38), 0 0 0 5px rgba(255,46,136,.35);
+  animation:wedsBounce 1.8s ease-in-out infinite;
+}
+.peppy-weds-burst span{
+  font-family:var(--font-caps);
+  font-weight:700;
+  font-size:13.5px;
+  letter-spacing:.1em;
+  color:#8f0a4b;
+}
+@keyframes wedsBounce{
+  0%,100%{transform:translate(-50%,-50%) scale(1) rotate(-6deg)}
+  50%{transform:translate(-50%,-50%) scale(1.12) rotate(6deg)}
+}
+
+.peppy-name-pill{
+  margin-top:6px;
+  padding:5px 12px;
+  border-radius:999px;
+  font-family:var(--font-caps);
+  font-weight:700;
+  font-size:clamp(11px, 3.1vw, 13px);
+  letter-spacing:.06em;
+  background:#fff;
+  border:2px solid #ffd000;
+  box-shadow:0 5px 14px rgba(90,10,40,.22);
+}
+.groom-pill{color:#1d4ed8}
+.bride-pill{color:#c9186b}
+
+.peppy-date-banner{
+  margin-top:16px;
+}
+.peppy-date-banner span{
+  display:inline-block;
+  padding:8px 20px;
+  border-radius:999px;
+  font-family:var(--font-caps);
+  font-weight:700;
+  font-size:13px;
+  letter-spacing:.24em;
+  color:#fff;
+  background:rgba(122,12,62,.82);
+  border:1.5px solid #ffd000;
+  box-shadow:0 6px 16px rgba(90,10,40,.25);
+}
+.peppy-scroll-hint{
+  margin-top:12px;
+  font-family:var(--font-caps);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.26em;
+  color:#fff;
+  text-shadow:0 2px 6px rgba(110,10,50,.45);
+}
+
+/* ==========================================================================
+   ANIMATED BABY-FACE CHARACTERS (4 DIFFERENT OUTFITS & POSES!)
+   ========================================================================== */
+.baby-char{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  user-select:none;
+}
+.baby-char.size-lg{width:clamp(146px, 42vw, 180px)}
+.baby-char.size-md{width:clamp(116px, 33vw, 142px)}
+.baby-char.size-sm{width:96px}
+
+.baby-head-wrap{
+  position:relative;
+  z-index:3;
+  width:64%;
+  margin-bottom:-13%;
+  transform-origin:50% 88%;
+  animation:headBob 1.7s ease-in-out infinite;
+}
+.baby-char.who-bride .baby-head-wrap{animation-delay:.35s}
+.baby-char.pose-sangeet .baby-head-wrap{animation:headGroove .68s ease-in-out infinite alternate}
+
+@keyframes headBob{
+  0%,100%{transform:rotate(-5deg) translateY(0)}
+  50%{transform:rotate(5deg) translateY(-4px)}
+}
+@keyframes headGroove{
+  0%{transform:rotate(-8deg) translateY(0) scale(1.03)}
+  100%{transform:rotate(8deg) translateY(-6px) scale(1.03)}
+}
+
+.baby-face-img{
+  width:100%;
+  height:auto;
+  display:block;
+  filter:drop-shadow(0 6px 12px rgba(60,15,35,.26));
+}
+
+.headpiece{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  pointer-events:none;
+  z-index:4;
+}
+.groom-turban{
+  top:-17%;
+  width:80%;
+}
+.bride-tikka{
+  top:-9%;
+  width:72%;
+}
+
+.baby-body-wrap{
+  position:relative;
+  z-index:2;
+  width:100%;
+  transform-origin:50% 90%;
+  animation:bodyBounce 1.7s ease-in-out infinite;
+}
+.baby-char.pose-sangeet .baby-body-wrap{animation:bodyDance .68s ease-in-out infinite alternate}
+@keyframes bodyBounce{
+  0%,100%{transform:scaleY(1) translateY(0)}
+  50%{transform:scaleY(1.03) translateY(-3px)}
+}
+@keyframes bodyDance{
+  0%{transform:rotate(-4deg) translateY(0)}
+  100%{transform:rotate(4deg) translateY(-7px)}
+}
+
+.body-svg{
+  width:100%;
+  height:auto;
+  overflow:visible;
+  filter:drop-shadow(0 8px 12px rgba(60,15,35,.22));
+}
+
+/* Individual animated limbs inside SVG bodies */
+.anim-wave-right{transform-origin:108px 26px;animation:waveR 1.1s ease-in-out infinite alternate}
+.anim-wave-left{transform-origin:54px 24px;animation:waveL 1.15s ease-in-out infinite alternate}
+.anim-skirt-sway{transform-origin:80px 50px;animation:skirtSway 1.6s ease-in-out infinite alternate}
+.anim-dab-haldi{transform-origin:108px 24px;animation:dabHaldi 1.2s ease-in-out infinite alternate}
+.anim-bhangra-left{transform-origin:52px 24px;animation:bhangraL .52s ease-in-out infinite alternate}
+.anim-bhangra-right{transform-origin:108px 24px;animation:bhangraR .52s ease-in-out infinite alternate}
+.anim-varmala{transform-origin:80px 30px;animation:varmalaSway 1.8s ease-in-out infinite alternate}
+
+@keyframes waveR{from{transform:rotate(-8deg)}to{transform:rotate(14deg)}}
+@keyframes waveL{from{transform:rotate(8deg)}to{transform:rotate(-14deg)}}
+@keyframes skirtSway{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+@keyframes dabHaldi{from{transform:rotate(-10deg) translateY(0)}to{transform:rotate(12deg) translateY(-5px)}}
+@keyframes bhangraL{from{transform:rotate(-14deg) translateY(4px)}to{transform:rotate(12deg) translateY(-8px)}}
+@keyframes bhangraR{from{transform:rotate(14deg) translateY(-8px)}to{transform:rotate(-12deg) translateY(4px)}}
+@keyframes varmalaSway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+
+/* ==========================================================================
+   CLASSIC INVITE SECTIONS (HALDI, SANGEET + DANCING CATS, MAIN WEDDING)
+   ========================================================================== */
+.classic-blessings{
+  background:linear-gradient(180deg, #fffdf9 0%, #fff7f9 100%);
+}
+.classic-event-section{
+  position:relative;
+  padding:58px 18px;
+  text-align:center;
+  overflow:hidden;
+}
+.classic-haldi{
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255,208,0,.28), transparent 52%),
+    radial-gradient(circle at 84% 86%, rgba(255,159,28,.22), transparent 52%),
+    linear-gradient(180deg, #fffbe6 0%, #fff3c4 55%, #fffbe8 100%);
+}
+.classic-sangeet{
+  background:
+    radial-gradient(ellipse at 50% 10%, rgba(110,165,255,.28), transparent 55%),
+    linear-gradient(180deg, rgba(10,20,48,.88), rgba(16,34,76,.8) 55%, rgba(9,18,44,.94)),
+    url("/assets/sangeet-bg.jpg") center/cover no-repeat;
+  color:#fff;
+}
+.classic-wedding{
+  background:linear-gradient(180deg, #fdf0f4 0%, #fff8fa 40%, #ffffff 100%);
+}
+
+.classic-card{
+  position:relative;
+  z-index:2;
+  max-width:400px;
+  margin:0 auto;
+  padding:28px 20px 26px;
+  border-radius:24px;
+  border:1.5px solid var(--gold);
+  box-shadow:
+    inset 0 0 0 5px rgba(255,255,255,.72),
+    inset 0 0 0 6px rgba(197,155,67,.35),
+    0 18px 42px rgba(110,65,20,.12);
+}
+.haldi-classic{
+  background:linear-gradient(180deg, #fffef9 0%, #fff8de 100%);
+}
+.sangeet-classic{
+  background:rgba(13,27,64,.82);
+  border-color:rgba(190,220,255,.55);
+  box-shadow:
+    inset 0 0 0 5px rgba(18,38,88,.7),
+    inset 0 0 0 6px rgba(190,220,255,.28),
+    0 20px 50px rgba(0,0,0,.45);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+}
+.classic-corner{
+  position:absolute;
+  width:14px;height:14px;
+  border-color:var(--gold);
+  border-style:solid;
+}
+.classic-corner.tl{top:11px;left:11px;border-width:2px 0 0 2px}
+.classic-corner.tr{top:11px;right:11px;border-width:2px 2px 0 0}
+.classic-corner.bl{bottom:11px;left:11px;border-width:0 0 2px 2px}
+.classic-corner.br{bottom:11px;right:11px;border-width:0 2px 2px 0}
+
+.haldi-badge{background:rgba(246,180,0,.18);color:#9a5b00;border:1px solid rgba(246,180,0,.5)}
+.sangeet-badge{background:rgba(170,210,255,.16);color:#dbe8ff;border:1px solid rgba(190,225,255,.45)}
+
+.classic-title{
+  font-family:var(--font-script);
+  font-weight:400;
+  font-size:clamp(42px, 12vw, 52px);
+  line-height:1.08;
+  margin-bottom:4px;
+}
+.haldi-title{color:#b86b00}
+.sangeet-title{color:#fff;text-shadow:0 0 20px rgba(155,205,255,.5)}
+
+.classic-sub{
+  font-style:italic;
+  font-size:17px;
+  color:var(--ink-soft);
+  margin-bottom:14px;
+}
+.sangeet-classic .classic-sub{color:#cfe2ff}
+
+.mini-duo-row{
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  gap:10px;
+  margin:10px auto 12px;
+}
+
+.classic-divider{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin:12px auto 14px;
+  max-width:220px;
+  color:var(--gold);
+}
+.classic-divider::before,.classic-divider::after{
+  content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.sangeet-div{color:#b8d4ff}
+.sangeet-div::before,.sangeet-div::after{
+  background:linear-gradient(90deg,transparent,#9ec5ff,transparent);
+}
+
+.classic-schedule{
+  padding:15px 14px;
+  border-radius:16px;
+  background:rgba(255,255,255,.78);
+  border:1px dashed rgba(197,155,67,.55);
+}
+.sangeet-schedule{
+  background:rgba(255,255,255,.08);
+  border-color:rgba(190,220,255,.42);
+}
+.classic-date{
+  font-family:var(--font-caps);
+  font-weight:700;
+  font-size:14px;
+  letter-spacing:.18em;
+  color:#8f5600;
+}
+.sangeet-schedule .classic-date{color:#d6e7ff}
+.classic-time{
+  font-size:22px;
+  font-weight:700;
+  color:var(--ink);
+  margin-top:4px;
+}
+.sangeet-schedule .classic-time{color:#fff}
+.classic-dress{
+  font-size:16px;
+  color:var(--ink-soft);
+  margin-top:4px;
+}
+.sangeet-schedule .classic-dress{color:#e4efff}
+
+.classic-venue{
+  margin-top:14px;
+  font-family:var(--font-caps);
+  font-size:11.5px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:#8f5600;
+}
+.sangeet-venue{color:#b8d3ff}
+
+/* Dancing Cats inside Classic Sangeet Section */
+.sangeet-dancing-cats{
+  position:relative;
+  z-index:2;
+  margin:28px auto 0;
+  max-width:220px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.dancing-cats-bubble{
+  font-family:var(--font-caps);
+  font-weight:700;
+  font-size:10px;
+  letter-spacing:.18em;
+  padding:6px 14px;
+  border-radius:999px;
+  background:linear-gradient(135deg,#102554,#1e448f);
+  color:#fff;
+  border:1.5px solid #9ec5ff;
+  box-shadow:0 6px 16px rgba(0,0,0,.35);
+  margin-bottom:6px;
+}
+.sangeet-dancing-cats img{
+  width:196px;
+  height:auto;
+  filter:drop-shadow(0 0 22px rgba(120,185,255,.85)) drop-shadow(0 12px 24px rgba(0,0,0,.6));
+  animation:catPartyDance 1.05s ease-in-out infinite alternate;
+}
+.sangeet-spot-glow{
+  width:210px;
+  height:36px;
+  margin-top:-14px;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(160,210,255,.55), transparent 72%);
+}
+
+/* Main Wedding Mandap with Baby-Face Couple & Baraat Swagat + Panigrahan */
+.classic-mandap-card{
+  border:1.8px solid var(--gold);
+  box-shadow:0 20px 50px rgba(160,70,95,.16);
+}
+.mandap-babies-duo{
+  position:absolute;
+  left:50%;
+  bottom:8%;
+  transform:translateX(-50%);
+  width:82%;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  gap:2px;
+  z-index:2;
+}
+.wedding-main-date{
+  font-family:var(--font-caps);
+  font-weight:700;
+  letter-spacing:.2em;
+  font-size:14.5px;
+  color:var(--lotus-deep);
+  margin-top:10px;
+}
+.wedding-lunch-strip{
+  margin-top:10px;
+  padding:9px 14px;
+  border-radius:12px;
+  background:linear-gradient(90deg, #fff5f8, #fffaf0, #fff5f8);
+  border:1px dashed rgba(197,155,67,.55);
+  font-family:var(--font-caps);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.2em;
+  color:var(--gold-deep);
+}
+
+/* ==========================================================================
+   PINTEREST MODERN-CLASSIC ARCHES, MOTIFS, COLOR SWATCHES & TIMELINE
+   ========================================================================== */
+.mughal-arch-card{
+  border-radius:190px 190px 24px 24px;
+  padding-top:34px;
+}
+.mughal-arch-card .classic-corner.tl,
+.mughal-arch-card .classic-corner.tr{display:none}
+
+.classic-motif{
+  display:block;
+  width:154px;
+  height:56px;
+  margin:0 auto 6px;
+}
+
+/* Dress-Code Color Swatch Row (Trending Pinterest Indian Wedding Suite Style) */
+.swatch-row{
+  margin-top:16px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+}
+.swatch-label{
+  font-family:var(--font-caps);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:#8f5600;
+}
+.swatch-row.dark .swatch-label{color:#cfe2ff}
+.swatches{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+.swatches i{
+  display:block;
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  border:2px solid #fff;
+  box-shadow:0 3px 8px rgba(80,40,20,.18);
+}
+
+/* Pinterest Classic Vertical Ceremony Timeline (Baraat -> Panigrahan -> Lunch) */
+.classic-timeline{
+  list-style:none;
+  position:relative;
+  text-align:left;
+  margin:20px auto 6px;
+  max-width:340px;
+  padding:4px 0;
+}
+.classic-timeline::before{
+  content:"";
+  position:absolute;
+  left:21px;
+  top:22px;
+  bottom:22px;
+  width:1.5px;
+  background:linear-gradient(180deg, transparent, var(--gold) 15%, var(--gold) 85%, transparent);
+}
+.classic-timeline li{
+  position:relative;
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  padding:10px 0;
+}
+.tl-icon{
+  position:relative;
+  z-index:2;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle at 30% 25%, #fff, var(--blush-soft));
+  border:1.4px solid var(--gold);
+  color:var(--lotus-deep);
+  box-shadow:0 4px 12px rgba(180,82,115,.12);
+}
+.tl-icon svg{
+  width:21px;
+  height:21px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.tl-body{
+  flex:1;
+  padding-top:1px;
+}
+.tl-body small{
+  display:block;
+  font-family:var(--font-caps);
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.2em;
+  color:var(--gold-deep);
+}
+.tl-body strong{
+  display:block;
+  font-family:var(--font-caps);
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:.06em;
+  color:var(--ink);
+  margin-top:1px;
+}
+.tl-body span{
+  display:block;
+  font-size:15px;
+  line-height:1.32;
+  color:var(--ink-soft);
+  font-style:italic;
+  margin-top:2px;
+}
+
+/* ==========================================================================
+   PASTEL STORYBOOK POLAROID HERO (MATCHING REFERENCE CARD PALETTE & CHARM)
+   Static Polaroids (NO shake!) · Single-Loop White Arrows · Pastel Scallops
+   ========================================================================== */
+.pastel-hero-outer{
+  position:relative;
+  width:100%;
+  background:#fdf8ec;
+  padding:8px;
+  overflow:hidden;
+}
+
+/* Multicolored Pastel Rainbow Scalloped Outer Frame */
+.pastel-scallop-frame{
+  position:relative;
+  padding:13px;
+  border-radius:18px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #f6bfd0 0 28px,
+      #fad5ba 28px 56px,
+      #faeaad 56px 84px,
+      #cde6d2 84px 112px,
+      #c4def2 112px 140px,
+      #dacdef 140px 168px
+    );
+  box-shadow:
+    inset 0 0 0 1.5px rgba(154,120,124,.55),
+    0 12px 30px rgba(130,90,98,.14);
+}
+/* Scallop bead texture around the pastel rainbow border */
+.pastel-scallop-frame::before{
+  content:"";
+  position:absolute;
+  inset:2px;
+  border-radius:16px;
+  pointer-events:none;
+  border:6px dotted rgba(255,252,245,.52);
+}
+
+.pastel-card-inner{
+  position:relative;
+  z-index:2;
+  background:
+    radial-gradient(circle at 20% 28%, rgba(255,232,238,.45), transparent 46%),
+    radial-gradient(circle at 82% 68%, rgba(214,238,248,.38), transparent 48%),
+    #fdf8ec;
+  border:1.5px solid #b89894;
+  border-radius:10px;
+  padding:6px 10px 14px;
+  text-align:center;
+  color:#463237;
+  box-shadow:inset 0 0 24px rgba(190,150,145,.1);
+}
+
+.pastel-top-florals{
+  width:100%;
+  max-width:390px;
+  height:auto;
+  display:block;
+  margin:0 auto -4px;
+}
+.pastel-banner-text{
+  font-family:"Fredoka", "Quicksand", sans-serif;
+  font-weight:700;
+  font-size:12px;
+  letter-spacing:.035em;
+  fill:#432d32;
+}
+
+.pastel-tagline{
+  font-family:"Cormorant Garamond", Georgia, serif;
+  font-style:italic;
+  font-weight:700;
+  font-size:clamp(16.5px, 4.6vw, 19px);
+  color:#452f35;
+  margin:2px 6px 12px;
+  line-height:1.25;
+}
+
+/* ==========================================================================
+   STATIC TAPED POLAROIDS + LOOPED WHITE ARROWS (ZERO SHAKING!)
+   ========================================================================== */
+.pastel-polaroid-stage{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  align-items:start;
+  max-width:410px;
+  margin:0 auto 14px;
+  padding:0 2px;
+}
+
+.pastel-kid-col{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.kid-callout-badge{
+  font-family:"Quicksand", "Fredoka", sans-serif;
+  font-weight:700;
+  font-size:clamp(11px, 3.1vw, 12.5px);
+  letter-spacing:.02em;
+  padding:5px 11px;
+  border-radius:999px;
+  color:#432d32;
+  border:1.4px solid #a8868b;
+  box-shadow:0 4px 10px rgba(110,70,78,.14);
+  z-index:3;
+  white-space:nowrap;
+}
+.kid-callout-badge.groom-badge{
+  background:linear-gradient(135deg, #d7ecf9, #cce9d7);
+}
+.kid-callout-badge.bride-badge{
+  background:linear-gradient(135deg, #fbd5e0, #fde1cb);
+}
+
+/* Single-Loop Pure WHITE Arrow (Guaranteed Visible!) */
+.white-loop-arrow{
+  width:88px;
+  height:52px;
+  display:block;
+  margin:-2px auto -6px;
+  z-index:4;
+  overflow:visible;
+  filter:drop-shadow(0 2px 3px rgba(96,58,68,.38));
+}
+
+/* Completely STATIC Polaroid Card — NO shaking or wiggling! */
+.static-polaroid{
+  position:relative;
+  width:100%;
+  background:#fffdf8;
+  padding:7px 7px 11px;
+  border-radius:3px;
+  border:1.2px solid #c6b0ab;
+  box-shadow:0 7px 18px rgba(105,72,76,.16);
+  /* Stagnant resting tilt matching the reference Polaroids */
+  animation:none !important;
+}
+.static-polaroid.groom-polaroid{
+  transform:rotate(-2.4deg);
+}
+.static-polaroid.bride-polaroid{
+  transform:rotate(2.4deg);
+}
+
+/* Polka-dot Pastel Washi Tape at top of each Polaroid */
+.washi-tape{
+  position:absolute;
+  top:-9px;
+  left:50%;
+  transform:translateX(-50%) rotate(-2deg);
+  width:56px;
+  height:16px;
+  border-radius:2px;
+  border:1px solid rgba(150,120,120,.32);
+  opacity:.92;
+  z-index:3;
+}
+.washi-tape.mint-tape{
+  background:
+    radial-gradient(circle, rgba(255,255,255,.85) 1.5px, transparent 2px) 0 0 / 8px 8px,
+    #bfe0dc;
+}
+.washi-tape.peach-tape{
+  transform:translateX(-50%) rotate(2deg);
+  background:
+    radial-gradient(circle, rgba(255,255,255,.85) 1.5px, transparent 2px) 0 0 / 8px 8px,
+    #f7ccb8;
+}
+
+.polaroid-photo-frame{
+  width:100%;
+  aspect-ratio:480 / 520;
+  overflow:hidden;
+  border:1px solid #d9c9c4;
+  background:#f2ece4;
+}
+.polaroid-photo-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+}
+
+.polaroid-caption{
+  padding:7px 2px 0;
+  text-align:center;
+}
+.polaroid-caption strong{
+  display:block;
+  font-family:"Fredoka", "Quicksand", sans-serif;
+  font-weight:600;
+  font-size:15.5px;
+  color:#412b30;
+  line-height:1.15;
+}
+.polaroid-traits{
+  display:block;
+  font-family:"Quicksand", sans-serif;
+  font-weight:600;
+  font-size:11px;
+  line-height:1.28;
+  color:#6c5057;
+  margin-top:3px;
+}
+
+/* Cute Pink Ribbon Bow & "weds" nestled between the two Polaroids */
+.pastel-center-bow{
+  position:absolute;
+  left:50%;
+  top:52%;
+  transform:translate(-50%, -50%);
+  z-index:6;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  pointer-events:none;
+}
+.ribbon-bow-svg{
+  width:48px;
+  height:36px;
+  filter:drop-shadow(0 2px 4px rgba(130,85,95,.2));
+}
+.bow-weds-word{
+  margin-top:-4px;
+  font-family:"Cormorant Garamond", Georgia, serif;
+  font-style:italic;
+  font-weight:700;
+  font-size:15px;
+  color:#563840;
+  background:rgba(253,248,236,.92);
+  padding:0 6px;
+  border-radius:999px;
+}
+.bow-heart{
+  font-size:13px;
+  color:#e48aa4;
+  line-height:1;
+}
+
+/* ==========================================================================
+   PASTEL MULTICOLORED BUBBLE-OUTLINE TITLE (SAVE THE DATE / ADARSH & GEHENA)
+   ========================================================================== */
+.pastel-title-block{
+  position:relative;
+  margin:10px auto 6px;
+  padding:0 4px;
+}
+.pastel-sparkle{
+  position:absolute;
+  top:6px;
+  font-size:16px;
+  color:#ebc463;
+  text-shadow:0 1px 0 #a37f2e;
+}
+.pastel-sparkle.left-sp{left:12px}
+.pastel-sparkle.right-sp{right:12px}
+
+.pastel-save-heading,
+.pastel-couple-heading{
+  margin:0;
+  line-height:1.08;
+}
+.pastel-block-line{
+  display:inline-flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:baseline;
+  font-family:"Fredoka", "Quicksand", sans-serif;
+  font-weight:700;
+  letter-spacing:.04em;
+}
+.pastel-block-line.size-lg{
+  font-size:clamp(30px, 9.2vw, 40px);
+}
+.pastel-block-line.size-md{
+  font-size:clamp(24px, 7.2vw, 31px);
+}
+.pb-char{
+  display:inline-block;
+  -webkit-text-stroke:1.45px #5e444a;
+  paint-order:stroke fill;
+  text-shadow:
+    1px 1px 0 #5e444a,
+    -1px -1px 0 #5e444a,
+    1px -1px 0 #5e444a,
+    -1px 1px 0 #5e444a,
+    0 2.5px 0 rgba(120,85,92,.22);
+}
+.pb-space{width:.26em}
+
+.pastel-for-wedding{
+  font-family:"Quicksand", sans-serif;
+  font-weight:600;
+  font-size:13.5px;
+  color:#583e45;
+  margin:4px 0 3px;
+}
+
+/* ==========================================================================
+   FAIRY LIGHTS + HANGING LANTERNS + SCALLOPED PINK DATE PLAQUE
+   ========================================================================== */
+.pastel-lantern-section{
+  position:relative;
+  margin:2px auto 6px;
+}
+.fairy-lights-svg{
+  width:100%;
+  max-width:380px;
+  height:auto;
+  display:block;
+  margin:0 auto -18px;
+  position:relative;
+  z-index:3;
+}
+.pastel-date-plaque{
+  position:relative;
+  max-width:308px;
+  margin:0 auto;
+  padding:14px 16px 13px;
+  background:#fffdf9;
+  border:2.5px solid #f2bccb;
+  border-radius:24px;
+  box-shadow:
+    0 0 0 1.2px #9f7980,
+    inset 0 0 0 1px rgba(159,121,128,.4),
+    0 6px 16px rgba(130,88,96,.12);
+}
+.plaque-flower{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:13px;
+  color:#e28da6;
+  background:#fdf8ec;
+  border:1.2px solid #cfa0ad;
+}
+.plaque-flower.top-fl{top:-13px}
+.plaque-flower.bot-fl{bottom:-13px}
+
+.plaque-main-date{
+  font-family:"Fredoka", "Quicksand", sans-serif;
+  font-weight:700;
+  font-size:15px;
+  letter-spacing:.08em;
+  color:#3f2a30;
+}
+.plaque-sub-line{
+  font-family:"Quicksand", sans-serif;
+  font-weight:600;
+  font-size:11.5px;
+  color:#5c4248;
+  margin-top:3px;
+}
+.plaque-sub-line.muted{
+  font-style:italic;
+  font-size:11px;
+  color:#7e6067;
+  margin-top:4px;
+}
+
+.pastel-bottom-bar{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  margin-top:8px;
+  padding:0 2px;
+}
+.pastel-corner-flower{
+  width:54px;
+  height:48px;
+  flex-shrink:0;
+}
+.pastel-scroll-cue{
+  font-family:"Quicksand", var(--font-caps), sans-serif;
+  font-weight:700;
+  font-size:10px;
+  letter-spacing:.2em;
+  color:#7d5a63;
+  padding-bottom:6px;
+}
+
+/* ==========================================================================
+   CORNER CATS DOCK (FROM HALDI PAGE ONWARDS — CLEAN CORNER, ZERO OVERLAP!)
+   ========================================================================== */
+.corner-cats-dock{
+  position:relative;
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  margin:18px -6px -22px auto;
+  max-width:210px;
+  pointer-events:none;
+}
+.corner-cats-dock img{
+  width:176px;
+  height:auto;
+  display:block;
+  filter:drop-shadow(0 8px 16px rgba(95,62,25,.24));
+  animation:cornerCatBob 2.6s ease-in-out infinite;
+}
+@keyframes cornerCatBob{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+.corner-cats-bubble{
+  font-family:var(--font-caps);
+  font-weight:700;
+  font-size:9.5px;
+  letter-spacing:.16em;
+  padding:5px 12px;
+  border-radius:999px;
+  margin-bottom:4px;
+  margin-right:10px;
+  box-shadow:0 4px 12px rgba(80,50,20,.16);
+}
+.haldi-bubble{
+  background:#fffdf4;
+  color:#9a5b00;
+  border:1.5px solid #e6a825;
+}
+.wedding-bubble{
+  background:#fff6f9;
+  color:var(--lotus-deep);
+  border:1.5px solid var(--gold);
+}
+
+/* ==========================================================================
+   HINDI PRIMARY + ENGLISH SUBTITLE BILINGUAL TYPOGRAPHY & VENUE BADGES
+   ========================================================================== */
+.hi-text{
+  font-family:"Tiro Devanagari Hindi", "Noto Sans Devanagari", serif;
+  letter-spacing:0 !important;
+  text-transform:none !important;
+}
+.hi-heading{
+  font-family:"Tiro Devanagari Hindi", "Noto Sans Devanagari", serif !important;
+  font-weight:700 !important;
+  letter-spacing:0 !important;
+  line-height:1.22 !important;
+}
+.pastel-banner-text.hi-banner{
+  font-family:"Tiro Devanagari Hindi", "Noto Sans Devanagari", serif;
+  font-size:13.5px;
+  letter-spacing:0;
+}
+.curtain-en-sub{
+  display:block;
+  font-style:normal;
+  font-family:var(--font-caps);
+  font-size:12.5px;
+  letter-spacing:.22em;
+  color:#f9e9be;
+  margin-top:3px;
+}
+.en-sub-label{
+  font-family:var(--font-caps);
+  font-size:11.5px;
+  font-weight:600;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold-deep);
+  margin:-4px 0 8px;
+}
+.en-sub-copy{
+  font-family:"Cormorant Garamond", Georgia, serif;
+  font-style:italic;
+  font-size:14.5px;
+  line-height:1.35;
+  color:var(--ink-soft);
+  margin-top:2px;
+}
+.en-sub-copy.light{color:#cfe2ff}
+.en-mini-cap{
+  font-family:var(--font-caps);
+  font-size:10px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin-top:2px;
+}
+.person-en-sub{
+  font-family:var(--font-caps);
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:.08em;
+  color:var(--lotus-deep);
+  margin:-4px 0 8px;
+}
+.en-dd{
+  display:block;
+  font-family:"Cormorant Garamond", Georgia, serif;
+  font-size:14px;
+  color:var(--ink-soft);
+  margin-top:1px;
+}
+.native-en-sub{
+  font-family:var(--font-caps);
+  font-size:10.5px;
+  letter-spacing:.14em;
+  color:var(--ink-soft);
+  margin-top:2px;
+}
+.pastel-en-tagline{
+  font-family:"Quicksand", sans-serif;
+  font-weight:600;
+  font-size:11.5px;
+  color:#6c5057;
+  margin:0 6px 12px;
+  line-height:1.3;
+}
+.kid-callout-badge{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  white-space:normal;
+  text-align:center;
+  line-height:1.18;
+}
+.badge-en-sub{
+  display:block;
+  font-family:"Quicksand", sans-serif;
+  font-size:9.5px;
+  font-weight:600;
+  color:#6c5057;
+  margin-top:1px;
+}
+.polaroid-en-name{
+  display:block;
+  font-family:"Quicksand", sans-serif;
+  font-weight:700;
+  font-size:11.5px;
+  color:#7e5c64;
+  margin-top:1px;
+}
+.polaroid-traits.en-mini{
+  font-size:9.8px;
+  color:#856870;
+  margin-top:2px;
+}
+.pastel-hi-main-title{
+  font-size:clamp(26px, 8vw, 34px);
+  color:#8a3551;
+  margin:0;
+  line-height:1.18;
+}
+.pastel-save-sub-en{
+  font-family:"Fredoka", "Quicksand", sans-serif;
+  font-weight:700;
+  font-size:11.5px;
+  letter-spacing:.26em;
+  color:#8d6870;
+  margin-top:2px;
+}
+.pastel-hi-couple{
+  font-size:clamp(24px, 7.2vw, 30px);
+  color:#4d2f37;
+  margin:2px 0 2px;
+  line-height:1.18;
+}
+.en-event-title{
+  font-family:var(--font-caps);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:#9a5b00;
+  margin:-2px 0 6px;
+}
+.en-event-title.light{color:#cfe2ff}
+.en-sched-sub{
+  font-family:var(--font-caps);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.15em;
+  color:var(--ink-soft);
+  margin-top:2px;
+}
+.en-sched-sub.light{color:#c9dfff}
+
+/* Clickable Inline Venue Links inside Event Cards */
+.venue-inline-link{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  text-decoration:none;
+  padding:8px 12px;
+  border-radius:12px;
+  background:rgba(197,155,67,.1);
+  border:1px solid rgba(197,155,67,.35);
+  transition:transform .15s ease, background .15s ease;
+}
+.venue-inline-link:hover{background:rgba(197,155,67,.18)}
+.venue-inline-link small{
+  font-family:"Quicksand", sans-serif;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.03em;
+  text-transform:none;
+  opacity:.86;
+}
+.venue-inline-link.light{
+  background:rgba(255,255,255,.1);
+  border-color:rgba(190,220,255,.4);
+  color:#e4efff;
+}
+.venue-inline-link.light:hover{background:rgba(255,255,255,.18)}
+
+/* Venue Map Cards (Main Wedding + Side-Specific Haldi) */
+.venue-pill-tag{
+  display:inline-block;
+  font-family:var(--font-caps);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.14em;
+  padding:5px 12px;
+  border-radius:999px;
+  background:rgba(180,71,108,.1);
+  color:var(--lotus-deep);
+  border:1px solid rgba(180,71,108,.3);
+  margin-bottom:8px;
+}
+.venue-pill-tag.haldi-tag{
+  background:rgba(246,180,0,.18);
+  color:#9a5b00;
+  border-color:rgba(246,180,0,.5);
+}
+.venue-en-title{
+  font-family:var(--font-caps);
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.08em;
+  color:var(--lotus-deep);
+  margin:-4px 0 4px !important;
+}
+.haldi-venue-card{
+  border-color:rgba(235,168,24,.55);
+  background:linear-gradient(180deg, #fffef8, #fff9e6);
+}
+
+/* ==========================================================================
+   SEGREGATED ADMIN LINK GROUPS & NEW INVITE PILLS
+   ========================================================================== */
+.dash-link-group{
+  margin-top:18px;
+  padding:14px;
+  border-radius:16px;
+  border:1px solid rgba(197,155,67,.28);
+  background:#fffdf9;
+}
+.dash-link-group.group-bride{
+  border-left:4px solid #d14d78;
+  background:linear-gradient(180deg, #fff9fb, #ffffff);
+}
+.dash-link-group.group-groom{
+  border-left:4px solid #d97706;
+  background:linear-gradient(180deg, #fffcf2, #ffffff);
+}
+.dash-link-group.group-registry{
+  border-left:4px solid #0d9488;
+  background:linear-gradient(180deg, #f4fdfc, #ffffff);
+}
+.dash-group-heading{
+  font-family:var(--font-caps);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--ink);
+  margin:0 0 12px;
+}
+.dash-links-grid.two-col{
+  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+}
+.dash-link-card h4{
+  font-family:"Cormorant Garamond", Georgia, serif;
+  font-size:20px;
+  font-weight:700;
+  color:var(--ink);
+  margin:4px 0 4px;
+}
+.pill-groom{background:#fef3c7;color:#92400e;border:1px solid #f59e0b}
+.pill-rewa{background:#e0e7ff;color:#3730a3;border:1px solid #818cf8}
+.admin-float-bar{
+  flex-wrap:wrap;
+  justify-content:center;
+  max-width:96vw;
+}
+
+/* ==========================================================================
+   SINGLE-PAGE CLASSIC ROYAL RECEPTION INVITE (PINTEREST JHAROKHA DESIGN)
+   Rewa (Groom Side): Royal Velvet Maroon, Imperial Ivory & Antique Gold (HI)
+   Bengaluru (Bride Side): Classic Ivory, Soft Blush-Rose & Gold Arch (EN)
+   ========================================================================== */
+.reception-single-shell{
+  min-height:100dvh;
+}
+.reception-single-shell.theme-royal-rewa{
+  background:
+    radial-gradient(circle at 50% 0%, rgba(212,175,95,.22), transparent 55%),
+    linear-gradient(180deg, #4b0d1e 0%, #68142b 50%, #3d0917 100%);
+}
+.reception-single-shell.theme-classic-blr{
+  background:
+    radial-gradient(circle at 50% 0%, rgba(244,190,208,.45), transparent 55%),
+    linear-gradient(180deg, #fff6f9 0%, #fdf3f6 50%, #fffaf4 100%);
+}
+.reception-onepage{
+  padding:14px 12px 28px;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+
+.royal-recp-card{
+  position:relative;
+  border-radius:22px;
+  padding:20px 16px 20px;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* Groom Side (Rewa) — Pinterest Classic Royal Maroon & Ivory Gold Foil Jharokha */
+.royal-recp-card.rewa-maroon-gold{
+  background:
+    radial-gradient(circle at 50% 24%, rgba(255,244,214,.92), rgba(252,244,225,.97) 58%, #f8edd4 100%);
+  border:2.5px solid #c99d42;
+  color:#4c1522;
+  box-shadow:
+    0 0 0 6px #540f22,
+    0 0 0 7.5px rgba(217,178,94,.85),
+    inset 0 0 0 6px rgba(255,250,238,.8),
+    inset 0 0 0 7.5px rgba(201,157,66,.48),
+    0 24px 60px rgba(22,4,10,.55);
+}
+
+/* Bride Side (Bengaluru) — Classic Ivory, Blush-Rose & Champagne Gold */
+.royal-recp-card.blr-blush-gold{
+  background:
+    radial-gradient(circle at 50% 20%, #ffffff, #fff9fb 60%, #fdf2f6 100%);
+  border:2px solid #cfa54e;
+  color:var(--ink);
+  box-shadow:
+    inset 0 0 0 6px rgba(255,255,255,.85),
+    inset 0 0 0 7.5px rgba(207,165,78,.42),
+    0 20px 50px rgba(155,70,100,.14);
+}
+
+.jharokha-corner{
+  position:absolute;
+  width:20px;
+  height:20px;
+  border-color:#c99d42;
+  border-style:solid;
+  pointer-events:none;
+}
+.jharokha-corner.tl{top:13px;left:13px;border-width:2.5px 0 0 2.5px}
+.jharokha-corner.tr{top:13px;right:13px;border-width:2.5px 2.5px 0 0}
+.jharokha-corner.bl{bottom:13px;left:13px;border-width:0 0 2.5px 2.5px}
+.jharokha-corner.br{bottom:13px;right:13px;border-width:0 2.5px 2.5px 0}
+
+.jharokha-crest{
+  width:min(250px, 84%);
+  height:auto;
+  margin:2px auto 0;
+  display:block;
+  color:#c5973b;
+}
+
+.recp-card-head{
+  margin-top:2px;
+}
+.recp-shloka{
+  font-size:13.5px;
+  font-weight:700;
+  letter-spacing:.14em;
+  color:#9c6e1c;
+  margin-bottom:4px;
+}
+.recp-main-title{
+  font-family:var(--font-script);
+  font-weight:400;
+  font-size:clamp(36px, 10.5vw, 48px);
+  line-height:1.1;
+  color:#7d1832;
+  margin:0;
+}
+.rewa-maroon-gold .recp-main-title{
+  font-size:clamp(26px, 7.6vw, 34px);
+  color:#6c1227;
+}
+.recp-en-kicker{
+  font-family:var(--font-caps);
+  font-weight:700;
+  font-size:10.5px;
+  letter-spacing:.3em;
+  color:#a87a25;
+  margin-top:4px;
+}
+.recp-invite-line{
+  font-size:15.5px;
+  color:#5c3740;
+  margin:8px auto 0;
+  max-width:330px;
+  line-height:1.35;
+}
+.recp-invite-en{
+  font-family:"Cormorant Garamond", Georgia, serif;
+  font-style:italic;
+  font-size:13.5px;
+  color:#7e5a62;
+  margin-top:2px;
+}
+
+.recp-couple-names{
+  margin:12px auto 4px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:1px;
+}
+.rc-name{
+  font-family:var(--font-caps);
+  font-weight:700;
+  font-size:clamp(20px, 6vw, 25px);
+  letter-spacing:.08em;
+  color:#5b1326;
+  line-height:1.2;
+}
+.rc-amp{
+  font-family:var(--font-script);
+  font-size:26px;
+  color:#c5973b;
+  line-height:1;
+}
+.rc-amp.hi-text{
+  font-size:18px;
+  font-weight:700;
+  margin:1px 0;
+}
+.rc-names-en{
+  font-family:var(--font-caps);
+  font-size:11.5px;
+  font-weight:600;
+  letter-spacing:.18em;
+  color:#9d6f20;
+  margin-top:4px;
+}
+
+/* CENTER STAGE: Animated Bride & Groom in Wedding Outfits inside Royal Jharokha Arch */
+.recp-jharokha-stage{
+  position:relative;
+  width:min(286px, 90%);
+  aspect-ratio:300 / 310;
+  margin:8px auto 12px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+}
+.jharokha-arch-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.recp-animated-couple{
+  position:relative;
+  z-index:3;
+  width:80%;
+  margin-bottom:4px;
+  transform-origin:50% 92%;
+  animation:royalCoupleFloat 3.4s ease-in-out infinite;
+}
+.recp-animated-couple img{
+  width:100%;
+  height:auto;
+  display:block;
+  filter:drop-shadow(0 10px 18px rgba(85,28,45,.22));
+}
+@keyframes royalCoupleFloat{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-6px) scale(1.022)}
+}
+
+.couple-sparkle{
+  position:absolute;
+  z-index:4;
+  pointer-events:none;
+  color:#d4a33d;
+  font-size:14px;
+  animation:sparkleTwinkle 2.4s ease-in-out infinite;
+}
+.couple-sparkle.sp1{top:18%;left:15%;animation-delay:0s}
+.couple-sparkle.sp2{top:22%;right:14%;animation-delay:.7s}
+.couple-sparkle.sp3{top:50%;left:9%;font-size:12px;color:#e086a1;animation-delay:1.2s}
+.couple-sparkle.sp4{top:46%;right:9%;font-size:12px;color:#e086a1;animation-delay:1.8s}
+@keyframes sparkleTwinkle{
+  0%,100%{opacity:.45;transform:scale(.85) rotate(0deg)}
+  50%{opacity:1;transform:scale(1.22) rotate(14deg)}
+}
+
+/* Date, Start–End Time & Location Plaque */
+.recp-details-plaque{
+  margin:6px auto 14px;
+  padding:16px 14px 14px;
+  border-radius:16px;
+  background:rgba(255,255,255,.82);
+  border:1.4px solid rgba(201,157,66,.55);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.9), 0 8px 22px rgba(95,28,45,.08);
+}
+.rewa-maroon-gold .recp-details-plaque{
+  background:rgba(255,252,244,.9);
+  border-color:rgba(195,148,54,.68);
+}
+.recp-detail-row{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  padding:4px 0;
+}
+.rd-label{
+  font-family:var(--font-caps);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.24em;
+  color:#a87a24;
+}
+.rd-value{
+  font-family:var(--font-caps);
+  font-size:clamp(16px, 4.8vw, 19px);
+  font-weight:700;
+  color:#5b1326;
+  line-height:1.28;
+}
+.rd-sub{
+  font-family:"Cormorant Garamond", Georgia, serif;
+  font-size:14px;
+  font-weight:600;
+  color:#6c4c54;
+}
+.recp-divider-line{
+  width:64%;
+  height:1px;
+  margin:8px auto;
+  background:linear-gradient(90deg, transparent, rgba(201,157,66,.65), transparent);
+}
+
+.recp-compact-map{
+  width:100% !important;
+  aspect-ratio:auto !important;
+  margin-top:12px !important;
+  height:210px !important;
+  border-radius:12px !important;
+  border:1.2px solid rgba(201,157,66,.45) !important;
+}
+.recp-action-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:12px;
+}
+.recp-btn-primary,
+.recp-btn-ghost{
+  padding:10px 10px !important;
+  font-size:10.5px !important;
+  letter-spacing:.1em !important;
+  text-align:center;
+  justify-content:center;
+}
+.rewa-maroon-gold .recp-btn-primary{
+  background:linear-gradient(135deg, #7d1832, #580f22);
+  border-color:#d4ae5a;
+}
+
+.recp-bottom-actions{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  margin:4px auto 8px;
+}
+.recp-rsvp-toggle,
+.recp-reg-btn{
+  width:100%;
+  justify-content:center;
+}
+
+.recp-rsvp-panel{
+  margin:12px auto 6px;
+  padding:16px 14px;
+  border-radius:16px;
+  background:#ffffff;
+  border:1.4px solid rgba(201,157,66,.55);
+  box-shadow:0 8px 24px rgba(80,25,40,.08);
+  text-align:left;
+}
+.rsvp-compact-wrap{
+  padding:0;
+  text-align:center;
+}
+.rsvp-compact-title{
+  font-family:var(--font-script);
+  font-size:32px;
+  color:#7d1832;
+  margin:0;
+  line-height:1.15;
+}
+.rsvp-compact-lead{
+  font-size:15px;
+  color:var(--ink-soft);
+  margin:4px 0 12px;
+}
+
+.recp-card-footer{
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px dashed rgba(201,157,66,.48);
+  color:#6c4a52;
+  font-size:14px;
+}
+.recp-card-footer small{
+  display:block;
+  margin-top:3px;
+  font-family:var(--font-caps);
+  font-size:10px;
+  letter-spacing:.16em;
+  color:#9c7426;
+}
+
+/* ==========================================================================
+   ADMIN PANEL RSVP BREAKDOWN CHIPS & FULL RSVP DETAILS MODAL
+   ========================================================================== */
+.rsvp-breakdown-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:14px;
+}
+.breakdown-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:#fffaf2;
+  border:1.2px solid rgba(197,155,67,.42);
+  color:var(--ink-soft);
+  font-size:12.5px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.breakdown-chip b{
+  display:inline-grid;
+  place-items:center;
+  min-width:22px;
+  height:20px;
+  padding:0 6px;
+  border-radius:999px;
+  background:rgba(180,71,108,.12);
+  color:var(--lotus-deep);
+  font-size:11.5px;
+}
+.breakdown-chip.active{
+  background:var(--lotus-deep);
+  border-color:var(--lotus-deep);
+  color:#fff;
+}
+.breakdown-chip.active b{
+  background:rgba(255,255,255,.22);
+  color:#fff;
+}
+
+.phone-link{
+  color:var(--lotus-deep);
+  font-weight:600;
+  text-decoration:none;
+}
+.phone-link:hover{text-decoration:underline}
+.blessing-cell{
+  max-width:220px;
+  white-space:normal;
+  line-height:1.35;
+}
+.row-actions{
+  display:flex;
+  gap:6px;
+  align-items:center;
+}
+
+.rsvp-detail-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:400;
+  background:rgba(34,14,22,.56);
+  -webkit-backdrop-filter:blur(4px);
+  backdrop-filter:blur(4px);
+  display:grid;
+  place-items:center;
+  padding:16px;
+}
+.rsvp-detail-modal{
+  width:min(460px, 100%);
+  max-height:88dvh;
+  overflow-y:auto;
+  border-radius:20px;
+  background:#fffdf9;
+  border:1.5px solid rgba(197,155,67,.58);
+  padding:20px;
+  box-shadow:0 24px 60px rgba(25,8,15,.32);
+}
+.rdm-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  padding-bottom:12px;
+  border-bottom:1px solid rgba(197,155,67,.28);
+}
+.rdm-head h3{
+  font-family:"Cormorant Garamond", Georgia, serif;
+  font-size:26px;
+  color:var(--ink);
+  margin:6px 0 0;
+}
+.rdm-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin:14px 0;
+}
+.rdm-grid .rdm-full{grid-column:1 / -1}
+.rdm-grid dt{
+  font-family:var(--font-caps);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--gold-deep);
+  margin-bottom:3px;
+}
+.rdm-grid dd{
+  margin:0;
+  font-size:15px;
+  color:var(--ink);
+  line-height:1.4;
+}
+.rdm-message{
+  padding:10px 12px;
+  border-radius:10px;
+  background:#fff6f9;
+  border:1px dashed rgba(180,71,108,.3);
+  white-space:pre-wrap;
+}
+.rdm-actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  gap:8px;
+  padding-top:12px;
+  border-top:1px solid rgba(197,155,67,.25);
+}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.2s !important}

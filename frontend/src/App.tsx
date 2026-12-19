@@ -104,11 +104,19 @@ export const App: React.FC = () => {
       )}
 
       {session.view === 'all' && (
-        <AllEventsInvitePage session={session} onNavigate={navigate} />
+        <AllEventsInvitePage side="bride" session={session} onNavigate={navigate} />
+      )}
+
+      {session.view === 'groom' && (
+        <AllEventsInvitePage side="groom" session={session} onNavigate={navigate} />
       )}
 
       {session.view === 'reception' && (
-        <ReceptionInvitePage session={session} onNavigate={navigate} />
+        <ReceptionInvitePage variant="bangalore" session={session} onNavigate={navigate} />
+      )}
+
+      {session.view === 'reception_rewa' && (
+        <ReceptionInvitePage variant="rewa" session={session} onNavigate={navigate} />
       )}
 
       {session.view === 'registry' && (
@@ -118,7 +126,7 @@ export const App: React.FC = () => {
       {session.view === 'not-found' && (
         <div className="gate-shell">
           <main className="gate-card">
-            <div className="gate-monogram" aria-hidden="true">A&amp;G</div>
+            <div className="gate-monogram" aria-hidden="true">G&amp;A</div>
             <h1 className="gate-title" style={{ fontSize: 32 }}>Private Invitation</h1>
             <p className="gate-sub">
               This link is invalid or unavailable. Please open the exact invitation link shared with you.

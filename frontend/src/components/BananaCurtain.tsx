@@ -2,12 +2,18 @@ import React, { useEffect, useState } from 'react';
 
 interface BananaCurtainProps {
   subtitle: string;
+  side?: 'bride' | 'groom';
   onOpened?: () => void;
 }
 
-export const BananaCurtain: React.FC<BananaCurtainProps> = ({ subtitle, onOpened }) => {
+export const BananaCurtain: React.FC<BananaCurtainProps> = ({
+  subtitle,
+  side = 'bride',
+  onOpened
+}) => {
   const [open, setOpen] = useState(false);
   const [gone, setGone] = useState(false);
+  const isGroom = side === 'groom';
 
   useEffect(() => {
     if (!open) {
@@ -51,14 +57,23 @@ export const BananaCurtain: React.FC<BananaCurtainProps> = ({ subtitle, onOpened
         <div className="panel" />
       </div>
       <div className="curtain-top">
-        <small>{subtitle}</small>
-        <span>Adarsh &amp; Gehena</span>
+        <small className={isGroom ? 'hi-text' : undefined}>{subtitle}</small>
+        {isGroom ? (
+          <>
+            <span className="hi-text">आदर्श एवं गहना</span>
+            <em className="curtain-en-sub">Adarsh &amp; Gehena</em>
+          </>
+        ) : (
+          <span>Gehena &amp; Adarsh</span>
+        )}
       </div>
       <div className="seal-wrap">
         <div className="seal">
-          <span className="seal-initials">A&amp;G</span>
+          <span className="seal-initials">{isGroom ? 'A&G' : 'G&A'}</span>
         </div>
-        <div className="seal-hint">TAP TO OPEN</div>
+        <div className="seal-hint">
+          {isGroom ? 'खोलने के लिए टैप करें · TAP TO OPEN' : 'TAP TO OPEN'}
+        </div>
       </div>
     </div>
   );

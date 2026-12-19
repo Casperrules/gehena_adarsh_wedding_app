@@ -138,6 +138,65 @@ class SoundEngine {
     osc.start(now);
     osc.stop(now + 0.76);
   }
+
+  catScratch(): void {
+    const c = this.ensureCtx();
+    if (!c) return;
+    const now = c.currentTime;
+    const src = c.createBufferSource();
+    src.buffer = this.createNoiseBuffer(c, 0.22);
+
+    const filter = c.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.Q.setValueAtTime(3.2, now);
+    filter.frequency.setValueAtTime(3200, now);
+    filter.frequency.exponentialRampToValueAtTime(850, now + 0.18);
+
+    const gain = c.createGain();
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.42, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+
+    src.connect(filter).connect(gain).connect(c.destination);
+    src.start(now);
+    src.stop(now + 0.22);
+  }
+
+  confettiPop(): void {
+    const c = this.ensureCtx();
+    if (!c) return;
+    const now = c.currentTime;
+
+    // Punchy festive pop
+    const pop = c.createOscillator();
+    const popGain = c.createGain();
+    pop.type = 'triangle';
+    pop.frequency.setValueAtTime(190, now);
+    pop.frequency.exponentialRampToValueAtTime(640, now + 0.09);
+    pop.frequency.exponentialRampToValueAtTime(120, now + 0.2);
+    popGain.gain.setValueAtTime(0.001, now);
+    popGain.gain.linearRampToValueAtTime(0.32, now + 0.015);
+    popGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+    pop.connect(popGain).connect(c.destination);
+    pop.start(now);
+    pop.stop(now + 0.24);
+
+    // Bright celebratory chord shimmer
+    const freqs = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+    freqs.forEach((f, i) => {
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = 'sine';
+      const t = now + 0.05 + i * 0.045;
+      osc.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(0.07, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0008, t + 0.55);
+      osc.connect(g).connect(c.destination);
+      osc.start(t);
+      osc.stop(t + 0.58);
+    });
+  }
 }
 
 export const SoundFX = new SoundEngine();

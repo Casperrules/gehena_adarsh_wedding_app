@@ -1,4 +1,4 @@
-import type { DashboardResponse, GiftRecipient, SessionState } from '../types';
+import type { DashboardResponse, GiftRecipient, InviteType, SessionState } from '../types';
 
 export async function fetchSession(pathname: string): Promise<SessionState> {
   const res = await fetch(`/api/session?path=${encodeURIComponent(pathname)}`, {
@@ -57,15 +57,20 @@ export async function submitRsvp(payload: {
   guests: string;
   events: string;
   message: string;
-  inviteType: 'all' | 'reception';
-}): Promise<boolean> {
+  inviteType: InviteType;
+}): Promise<{ ok: boolean; id?: number; error?: string }> {
   const res = await fetch('/api/rsvp', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     credentials: 'same-origin',
     body: JSON.stringify(payload)
   });
-  return res.ok;
+  const data = (await res.json().catch(() => ({ ok: false }))) as {
+    ok?: boolean;
+    id?: number;
+    error?: string;
+  };
+  return { ok: Boolean(res.ok && data.ok), id: data.id, error: data.error };
 }
 
 export async function confirmRegistryPayment(payload: {

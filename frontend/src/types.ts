@@ -1,5 +1,7 @@
-export type Scope = 'all' | 'reception' | 'registry' | 'admin' | null;
-export type ViewKind = 'gate' | 'dashboard' | 'all' | 'reception' | 'registry' | 'redirect' | 'not-found';
+export type InviteType = 'all' | 'groom' | 'reception' | 'reception_rewa';
+export type RouteKey = InviteType | 'registry';
+export type Scope = RouteKey | 'admin' | null;
+export type ViewKind = 'gate' | 'dashboard' | RouteKey | 'redirect' | 'not-found';
 export type GiftRecipient = 'gehena' | 'adarsh' | 'combined';
 
 export interface UpiTarget {
@@ -13,6 +15,14 @@ export interface UpiConfig {
   combined: UpiTarget;
 }
 
+export interface RoutePaths {
+  all: string;
+  groom: string;
+  reception: string;
+  reception_rewa: string;
+  registry: string;
+}
+
 export interface SessionState {
   scope: Scope;
   view: ViewKind;
@@ -22,11 +32,7 @@ export interface SessionState {
   backUrl: string | null;
   backLabel: string | null;
   upi?: UpiConfig;
-  adminRoutes?: {
-    all: string;
-    reception: string;
-    registry: string;
-  };
+  adminRoutes?: RoutePaths;
 }
 
 export interface GiftItem {
@@ -68,8 +74,8 @@ export interface DashboardResponse {
   ok: boolean;
   baseUrl: string;
   routes: {
-    hashes: { all: string; reception: string; registry: string };
-    paths: { all: string; reception: string; registry: string };
+    hashes: RoutePaths;
+    paths: RoutePaths;
   };
   summary: {
     totalResponses: number;
@@ -77,7 +83,9 @@ export interface DashboardResponse {
     declinedResponses: number;
     totalAttendingGuests: number;
     allEventsCount: number;
+    groomEventsCount: number;
     receptionCount: number;
+    receptionRewaCount: number;
     totalGifts: number;
     totalAmountInr: number;
     gehenaAmountInr: number;

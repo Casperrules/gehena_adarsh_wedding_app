@@ -5,7 +5,7 @@ import {
   deleteAdminRsvp,
   fetchAdminDashboard
 } from '../api/client';
-import type { DashboardResponse } from '../types';
+import type { DashboardResponse, RsvpRecord } from '../types';
 
 interface AdminDashboardPageProps {
   onNavigate: (path: string) => void;
@@ -27,6 +27,13 @@ const fmtIST = (sqlUtc: string) => {
   });
 };
 
+const INVITE_LABELS: Record<string, { label: string; pill: string }> = {
+  all: { label: 'Bride · All Events', pill: 'pill-all' },
+  groom: { label: 'Groom · All Events (HI)', pill: 'pill-groom' },
+  reception: { label: 'BLR Reception', pill: 'pill-reception' },
+  reception_rewa: { label: 'Rewa Reception (HI)', pill: 'pill-rewa' }
+};
+
 function downloadCsv(filename: string, headers: string[], rows: (string | number)[][]): void {
   const cell = (v: string | number) => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const lines = [headers.map(cell).join(','), ...rows.map((r) => r.map(cell).join(','))];
@@ -46,10 +53,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
   const [tab, setTab] = useState<'rsvps' | 'gifts'>('rsvps');
   const [copiedPath, setCopiedPath] = useState<string | null>(null);
 
-  // Filters
+  // Filters & RSVP detail drawer
   const [rsvpSearch, setRsvpSearch] = useState('');
   const [rsvpTypeFilter, setRsvpTypeFilter] = useState('all-types');
   const [rsvpAttendFilter, setRsvpAttendFilter] = useState('any');
+  const [selectedRsvp, setSelectedRsvp] = useState<RsvpRecord | null>(null);
   const [giftSearch, setGiftSearch] = useState('');
   const [giftRecipientFilter, setGiftRecipientFilter] = useState('any');
 
@@ -105,27 +113,60 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
   }
 
   const origin = data.baseUrl || window.location.origin;
-  const linkCards = [
+
+  const linkGroups = [
     {
-      badge: 'Full Wedding Guest',
-      title: 'All-Events Invitation',
-      note: 'Access: Haldi, Mehendi, Sangeet, Wedding + Registry. Blocked from Reception-only & Home.',
-      path: data.routes.paths.all,
-      waText: `You're warmly invited to the wedding celebrations of Gehena & Adarsh! View your invitation here: ${origin}${data.routes.paths.all}`
+      groupTitle: 'Bride Side & General Invites (English · Gehena & Adarsh)',
+      groupClass: 'group-bride',
+      cards: [
+        {
+          badge: 'Bride Side · Full Wedding',
+          title: 'All-Events Invite (Bride / General)',
+          note: 'Gehena first · English · Haldi @ VR Classics (BLR) · Sangeet & Wedding @ Brindavan Bliss + Registry.',
+          path: data.routes.paths.all,
+          waText: `You're warmly invited to the wedding celebrations of Gehena & Adarsh! View your invitation here: ${origin}${data.routes.paths.all}`
+        },
+        {
+          badge: 'Bengaluru · Reception Only',
+          title: 'Bengaluru Reception-Only Invite',
+          note: 'Single page · Gehena first · English · 9 Feb (7:00 PM – 10:00 PM) @ Brindavan Bliss + Registry ONLY.',
+          path: data.routes.paths.reception,
+          waText: `You're warmly invited to the Bengaluru Wedding Reception of Gehena & Adarsh on 9 Feb 2027 (7:00 PM – 10:00 PM) at Brindavan Bliss! View your invitation here: ${origin}${data.routes.paths.reception}`
+        }
+      ]
     },
     {
-      badge: 'Reception Guest',
-      title: 'Reception-Only Invitation',
-      note: 'Access: Reception & Dinner + Registry ONLY. Strictly blocked from All-Events & Home.',
-      path: data.routes.paths.reception,
-      waText: `You're warmly invited to the Wedding Reception of Gehena & Adarsh! View your invitation here: ${origin}${data.routes.paths.reception}`
+      groupTitle: 'Groom Side / वर पक्ष Invites (Hindi Primary + English · आदर्श एवं गहना)',
+      groupClass: 'group-groom',
+      cards: [
+        {
+          badge: 'Groom Side · Full Wedding (HI)',
+          title: 'वर पक्ष — संपूर्ण विवाह निमंत्रण',
+          note: 'Adarsh first · Hindi primary + English · Haldi @ ShreeJi Vrindavan (Rewa) · Sangeet & Vivah @ Brindavan Bliss (BLR) + Registry.',
+          path: data.routes.paths.groom,
+          waText: `॥ श्री गणेशाय नमः ॥ आदर्श एवं गहना के शुभ विवाह उत्सव में पधारने हेतु सादर निमंत्रण! You are warmly invited to Adarsh & Gehena's wedding: ${origin}${data.routes.paths.groom}`
+        },
+        {
+          badge: 'Rewa · Reception Only (HI)',
+          title: 'रीवा स्वागत समारोह निमंत्रण',
+          note: 'Single royal page · Adarsh first · Hindi primary · 13 Feb (12:00 PM – 4:00 PM) @ Hotel Samdariya Gold, Rewa + Registry ONLY.',
+          path: data.routes.paths.reception_rewa,
+          waText: `॥ श्री गणेशाय नमः ॥ आदर्श एवं गहना के स्वागत समारोह (13 फरवरी 2027, दोपहर 12:00 – सायं 4:00 बजे · होटल समदड़िया गोल्ड, रीवा) में सादर आमंत्रण! Warmly invited to our Rewa Reception: ${origin}${data.routes.paths.reception_rewa}`
+        }
+      ]
     },
     {
-      badge: 'Direct Gifts',
-      title: 'Wedding Registry Only',
-      note: 'Access: Registry ONLY. Zero links or ability to open either invitation or Home.',
-      path: data.routes.paths.registry,
-      waText: `Explore Gehena & Adarsh's Wedding Registry: ${origin}${data.routes.paths.registry}`
+      groupTitle: 'Common Gift Registry (Shared across both sides)',
+      groupClass: 'group-registry',
+      cards: [
+        {
+          badge: 'Standalone Direct Gifts',
+          title: 'Common Wedding Registry Only',
+          note: 'Shared link for both sides. Direct visitors see ONLY the Registry — zero links or access to any invite or Home.',
+          path: data.routes.paths.registry,
+          waText: `Explore Gehena & Adarsh's Wedding Registry: ${origin}${data.routes.paths.registry}`
+        }
+      ]
     }
   ];
 
@@ -159,64 +200,69 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           </div>
         </header>
 
-        {/* Shareable Hashed Invite Endpoints */}
+        {/* Segregated Shareable Hashed Invite Endpoints */}
         <section className="dash-panel" aria-labelledby="linksHeading">
           <div className="dash-panel-head">
             <div>
               <h2 className="dash-panel-title" id="linksHeading">
-                Private Hashed Invite Endpoints
+                Segregated Private Hashed Invite Links
               </h2>
               <p className="dash-panel-sub">
-                Share the exact hashed link per guest group. Guest browsers are frozen server-side on first load.
+                Each link freezes the guest&apos;s browser server-side to that exact invite + common registry only.
               </p>
             </div>
           </div>
 
-          <div className="dash-links-grid">
-            {linkCards.map((item) => {
-              const fullUrl = `${origin}${item.path}`;
-              return (
-                <article className="dash-link-card" key={item.path}>
-                  <span className="dash-link-badge">{item.badge}</span>
-                  <h3>{item.title}</h3>
-                  <p className="dash-link-note">{item.note}</p>
-                  <div className="dash-link-url">{fullUrl}</div>
-                  <div className="dash-link-actions">
-                    <button
-                      type="button"
-                      className="dash-btn primary sm"
-                      onClick={() => onNavigate(item.path)}
-                    >
-                      Open
-                    </button>
-                    <button
-                      type="button"
-                      className="dash-btn ghost sm"
-                      onClick={async () => {
-                        try {
-                          await navigator.clipboard.writeText(fullUrl);
-                          setCopiedPath(item.path);
-                          window.setTimeout(() => setCopiedPath(null), 1600);
-                        } catch {
-                          window.prompt('Copy link:', fullUrl);
-                        }
-                      }}
-                    >
-                      {copiedPath === item.path ? 'Copied!' : 'Copy Link'}
-                    </button>
-                    <a
-                      className="dash-btn ghost sm"
-                      href={`https://wa.me/?text=${encodeURIComponent(item.waText)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      WhatsApp
-                    </a>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+          {linkGroups.map((grp) => (
+            <div className={`dash-link-group ${grp.groupClass}`} key={grp.groupTitle}>
+              <h3 className="dash-group-heading">{grp.groupTitle}</h3>
+              <div className="dash-links-grid two-col">
+                {grp.cards.map((item) => {
+                  const fullUrl = `${origin}${item.path}`;
+                  return (
+                    <article className="dash-link-card" key={item.path}>
+                      <span className="dash-link-badge">{item.badge}</span>
+                      <h4>{item.title}</h4>
+                      <p className="dash-link-note">{item.note}</p>
+                      <div className="dash-link-url">{fullUrl}</div>
+                      <div className="dash-link-actions">
+                        <button
+                          type="button"
+                          className="dash-btn primary sm"
+                          onClick={() => onNavigate(item.path)}
+                        >
+                          Open
+                        </button>
+                        <button
+                          type="button"
+                          className="dash-btn ghost sm"
+                          onClick={async () => {
+                            try {
+                              await navigator.clipboard.writeText(fullUrl);
+                              setCopiedPath(item.path);
+                              window.setTimeout(() => setCopiedPath(null), 1600);
+                            } catch {
+                              window.prompt('Copy link:', fullUrl);
+                            }
+                          }}
+                        >
+                          {copiedPath === item.path ? 'Copied!' : 'Copy Link'}
+                        </button>
+                        <a
+                          className="dash-btn ghost sm"
+                          href={`https://wa.me/?text=${encodeURIComponent(item.waText)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          WhatsApp
+                        </a>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </section>
 
         {/* Live Summary KPIs */}
@@ -232,7 +278,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
             <small>Total RSVPs</small>
             <b>{data.summary.totalResponses}</b>
             <span>
-              {data.summary.allEventsCount} all-events · {data.summary.receptionCount} reception
+              Bride {data.summary.allEventsCount} · Groom {data.summary.groomEventsCount} · BLR {data.summary.receptionCount} · Rewa {data.summary.receptionRewaCount}
             </span>
           </div>
           <div className="dash-kpi">
@@ -278,6 +324,27 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
           {tab === 'rsvps' ? (
             <div>
+              {/* Quick Clickable Per-Invite RSVP Breakdown Pills */}
+              <div className="rsvp-breakdown-bar" aria-label="Filter RSVPs by invite group">
+                {[
+                  { key: 'all-types', label: 'All RSVPs', count: data.summary.totalResponses },
+                  { key: 'all', label: 'Bride All-Events', count: data.summary.allEventsCount },
+                  { key: 'groom', label: 'Groom All-Events (HI)', count: data.summary.groomEventsCount },
+                  { key: 'reception', label: 'BLR Reception (9 Feb)', count: data.summary.receptionCount },
+                  { key: 'reception_rewa', label: 'Rewa Reception (13 Feb)', count: data.summary.receptionRewaCount }
+                ].map((chip) => (
+                  <button
+                    key={chip.key}
+                    type="button"
+                    className={`breakdown-chip${rsvpTypeFilter === chip.key ? ' active' : ''}`}
+                    onClick={() => setRsvpTypeFilter(chip.key)}
+                  >
+                    <span>{chip.label}</span>
+                    <b>{chip.count}</b>
+                  </button>
+                ))}
+              </div>
+
               <div className="dash-toolbar">
                 <div className="dash-filters">
                   <input
@@ -293,8 +360,10 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                     onChange={(e) => setRsvpTypeFilter(e.target.value)}
                   >
                     <option value="all-types">All Invite Types</option>
-                    <option value="all">All Events Invite</option>
-                    <option value="reception">Reception Only</option>
+                    <option value="all">Bride · All Events</option>
+                    <option value="groom">Groom · All Events (HI)</option>
+                    <option value="reception">Bengaluru Reception</option>
+                    <option value="reception_rewa">Rewa Reception (HI)</option>
                   </select>
                   <select
                     aria-label="Filter by attendance"
@@ -347,13 +416,12 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                     ) : (
                       filteredRsvps.map((r) => {
                         const isAcc = r.attending.toLowerCase().includes('accept');
+                        const meta = INVITE_LABELS[r.invite_type] || { label: r.invite_type, pill: 'pill-all' };
                         return (
                           <tr key={r.id}>
                             <th scope="row">{r.name}</th>
                             <td>
-                              <span className={`pill ${r.invite_type === 'reception' ? 'pill-reception' : 'pill-all'}`}>
-                                {r.invite_type === 'reception' ? 'Reception' : 'All Events'}
-                              </span>
+                              <span className={`pill ${meta.pill}`}>{meta.label}</span>
                             </td>
                             <td>
                               <span className={`pill ${isAcc ? 'pill-accept' : 'pill-decline'}`}>
@@ -362,20 +430,40 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                             </td>
                             <td>{r.guest_count_label || r.guest_count}</td>
                             <td>{r.events || '—'}</td>
-                            <td>{r.phone || '—'}</td>
-                            <td>{r.message || '—'}</td>
+                            <td>
+                              {r.phone ? (
+                                <a className="phone-link" href={`tel:${r.phone}`}>
+                                  {r.phone}
+                                </a>
+                              ) : (
+                                '—'
+                              )}
+                            </td>
+                            <td className="blessing-cell">{r.message || '—'}</td>
                             <td className="date-cell">{fmtIST(r.created_at)}</td>
                             <td>
-                              <button
-                                type="button"
-                                className="dash-btn danger sm"
-                                onClick={async () => {
-                                  if (!window.confirm('Delete this RSVP entry?')) return;
-                                  if (await deleteAdminRsvp(r.id)) load();
-                                }}
-                              >
-                                Delete
-                              </button>
+                              <div className="row-actions">
+                                <button
+                                  type="button"
+                                  className="dash-btn ghost sm"
+                                  onClick={() => setSelectedRsvp(r)}
+                                >
+                                  Details
+                                </button>
+                                <button
+                                  type="button"
+                                  className="dash-btn danger sm"
+                                  onClick={async () => {
+                                    if (!window.confirm('Delete this RSVP entry?')) return;
+                                    if (await deleteAdminRsvp(r.id)) {
+                                      if (selectedRsvp?.id === r.id) setSelectedRsvp(null);
+                                      load();
+                                    }
+                                  }}
+                                >
+                                  Delete
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         );
@@ -494,6 +582,109 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           )}
         </section>
       </div>
+
+      {/* Full RSVP Details Modal */}
+      {selectedRsvp && (
+        <div
+          className="rsvp-detail-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="rsvpDetailTitle"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelectedRsvp(null);
+          }}
+        >
+          <div className="rsvp-detail-modal">
+            <div className="rdm-head">
+              <div>
+                <span className={`pill ${(INVITE_LABELS[selectedRsvp.invite_type] || { pill: 'pill-all' }).pill}`}>
+                  {(INVITE_LABELS[selectedRsvp.invite_type] || { label: selectedRsvp.invite_type }).label}
+                </span>
+                <h3 id="rsvpDetailTitle">{selectedRsvp.name}</h3>
+              </div>
+              <button
+                type="button"
+                className="dash-btn ghost sm"
+                onClick={() => setSelectedRsvp(null)}
+                aria-label="Close RSVP details"
+              >
+                ✕
+              </button>
+            </div>
+
+            <dl className="rdm-grid">
+              <div>
+                <dt>Attendance</dt>
+                <dd>
+                  <span
+                    className={`pill ${
+                      selectedRsvp.attending.toLowerCase().includes('accept')
+                        ? 'pill-accept'
+                        : 'pill-decline'
+                    }`}
+                  >
+                    {selectedRsvp.attending}
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt>Guests</dt>
+                <dd>{selectedRsvp.guest_count_label || selectedRsvp.guest_count}</dd>
+              </div>
+              <div>
+                <dt>Events</dt>
+                <dd>{selectedRsvp.events || '—'}</dd>
+              </div>
+              <div>
+                <dt>Phone</dt>
+                <dd>
+                  {selectedRsvp.phone ? (
+                    <a className="phone-link" href={`tel:${selectedRsvp.phone}`}>
+                      {selectedRsvp.phone}
+                    </a>
+                  ) : (
+                    'Not provided'
+                  )}
+                </dd>
+              </div>
+              <div className="rdm-full">
+                <dt>Blessing / Message</dt>
+                <dd className="rdm-message">{selectedRsvp.message || 'No message added.'}</dd>
+              </div>
+              <div className="rdm-full">
+                <dt>Submitted (IST)</dt>
+                <dd>{fmtIST(selectedRsvp.created_at)}</dd>
+              </div>
+            </dl>
+
+            <div className="rdm-actions">
+              {selectedRsvp.phone && (
+                <a
+                  className="dash-btn ghost sm"
+                  href={`https://wa.me/${selectedRsvp.phone.replace(/[^\d]/g, '')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Message on WhatsApp
+                </a>
+              )}
+              <button
+                type="button"
+                className="dash-btn danger sm"
+                onClick={async () => {
+                  if (!window.confirm('Delete this RSVP entry?')) return;
+                  if (await deleteAdminRsvp(selectedRsvp.id)) {
+                    setSelectedRsvp(null);
+                    load();
+                  }
+                }}
+              >
+                Delete RSVP
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
